@@ -1,0 +1,6 @@
+/target/
+/platform/public/releases/
+/rw-linux-*
+/rw-macos-*
+/rw-windows-*.exe
+.DS_Store

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "setup_sha256": "0f8b2efbcea0e949afdd0cf5f81888d46b5a5c530ffbfb9d1a740bce924a0e55",
+  "game_build": "1.0",
+  "adapter_schema": 1,
+  "load_order": [
+    "demo/core",
+    "demo/scarf",
+    "demo/market"
+  ],
+  "artifacts": [
+    {
+      "component": "demo/core",
+      "version": "1.0.0",
+      "source_kind": "registry",
+      "distribution": "original",
+      "format": "file",
+      "target": "mods/core.txt",
+      "size": 15,
+      "sha256": "af676303ca3eb9142eb66e7b41d39a6fa8af9038be3157c29a9c332a71540a4c"
+    },
+    {
+      "component": "demo/scarf",
+      "version": "2.0.0",
+      "source_kind": "registry",
+      "distribution": "original",
+      "format": "file",
+      "target": "mods/scarf.txt",
+      "size": 14,
+      "sha256": "ba626f576b2e623a6b9ac91e759b36eb7f4c898330758f0819421bc7d5b716f4"
+    },
+    {
+      "component": "demo/market",
+      "version": "1.1.0",
+      "source_kind": "registry",
+      "distribution": "original",
+      "format": "file",
+      "target": "mods/market.txt",
+      "size": 15,
+      "sha256": "82729a49db1380a845f5d70e4d1b81408dddc8de7e79cacaa03ad8f81095387b"
+    }
+  ],
+  "configs": [
+    {
+      "file": "configs/scarf.ini",
+      "size": 11,
+      "sha256": "71c18ace10a1a9b49d444416adfbeee01416a0a4349b031b0d8f53c89dd440f1"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "reworld-gta6"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+[lints]
+workspace = true
+[dependencies]
+reworld-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zip = { version = "9.10", default-features = false }
+tempfile.workspace = true
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+rustix = { version = "1", features = ["fs"] }

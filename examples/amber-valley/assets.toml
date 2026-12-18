@@ -1,0 +1,7 @@
+schema = 1
+
+[[assets]]
+id = "amber-scarf"
+name = "Amber Scarf"
+type = "clothing"
+component = "demo/scarf"

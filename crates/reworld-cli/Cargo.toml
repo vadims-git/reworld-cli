@@ -1,0 +1,27 @@
+[package]
+name = "reworld-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+reworld-core.workspace = true
+reworld-demo.workspace = true
+reworld-gta6 = { path = "../../adapters/gta6" }
+clap.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+ureq = { version = "3", features = ["json"] }
+url = "2"
+tempfile.workspace = true
+base64 = "0.22"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[[bin]]
+name = "rw"
+path = "src/main.rs"

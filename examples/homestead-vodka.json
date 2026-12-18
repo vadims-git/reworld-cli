@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "game": "gta6",
+  "runtime": "vodka",
+  "testedInPlay": false,
+  "components": [
+    {
+      "ref": "reworld/homestead@0.2.0-rc.18",
+      "sha256": "6d6d92d82ed1a35d8d3c01b6a51cddf785282aadc47f1e878ea0442bc7b541b9"
+    }
+  ]
+}

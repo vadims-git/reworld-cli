@@ -1,0 +1,58 @@
+schema = 1
+owner = "alice"
+slug = "amber-valley"
+title = "Amber Valley"
+version = "1.0.0"
+summary = "Amber clothing and a new market story for the valley."
+source_video = "https://video.example/watch/episode-17"
+origin = "creator"
+categories = ["cosmetics", "story"]
+modes = ["singleplayer"]
+online_status = "unknown"
+redistribution = "per-component"
+
+[game]
+id = "demo"
+build = "1.0"
+adapter = "demo"
+adapter_schema = 1
+loader = "demo-loader"
+loader_version = "1.0"
+
+[[components]]
+id = "demo/core"
+name = "Valley Core"
+description = "Shared data definitions for the valley."
+version = "1.0.0"
+author = "Bootcamp fixtures"
+categories = ["framework"]
+root = false
+requires = []
+conflicts = []
+
+[[components]]
+id = "demo/scarf"
+name = "Amber Scarf"
+description = "Adds an amber scarf with an adjustable tint."
+version = "2.0.0"
+author = "Bootcamp fixtures"
+categories = ["cosmetics"]
+root = true
+requires = ["demo/core"]
+conflicts = []
+
+[[components]]
+id = "demo/market"
+name = "Market Day"
+description = "Adds a short story in the market square."
+version = "1.1.0"
+author = "Bootcamp fixtures"
+categories = ["story"]
+root = true
+requires = ["demo/core"]
+conflicts = []
+
+[[configs]]
+file = "configs/scarf.ini"
+owner_component = "demo/scarf"
+target = "settings/scarf.ini"
