@@ -23,8 +23,11 @@ try {
         if ($_.Exception.Message -ne 'Checksum mismatch.') { throw }
     }
     if ($hash -ne (Get-FileHash $exe).Hash) { throw 'Existing executable changed' }
-    Write-Output 'PASS Windows installer'
 } finally {
     if (!$server.HasExited) { Stop-Process -Id $server.Id -Force }
+    # Windows holds the server's working directory open until termination completes.
+    if (!$server.WaitForExit(10000)) { throw 'Local test server did not stop' }
+    $server.Dispose()
     Remove-Item -Recurse -LiteralPath $root -Force
 }
+Write-Output 'PASS Windows installer'
