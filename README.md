@@ -28,6 +28,21 @@ Use `author/mod` for the latest catalog version or `author/mod@version` for a sp
 
 The initial catalog includes GTA VI, Cyberpunk 2077, Valheim and Red Dead Redemption 2. Pinned external releases come directly from their creators. The client checks size and SHA-256 before saving. A matching checksum does not establish safety or game compatibility. Review each creator’s requirements before using a mod. Game detection and staging are separate capabilities. Check `rw capabilities --json` for availability.
 
+## Request a game
+
+Open **Games → Game requests** or use `rw games requests`. Anyone can search the queue. After `rw auth login`, submit a Steam game by App ID or HTTPS store link. Submitting counts as your vote, including when a request already exists.
+
+```sh
+rw games requests Terraria --json
+rw games request --steam 105600
+rw games vote 105600
+rw games vote 105600 --remove
+```
+
+You can request three new games per rolling seven days and vote once per pending game. Reworld reviews games before listing them. A listing does not grant game installation or launch support.
+
+Both MCP servers expose `game_requests`. Start `rw mcp --allow-game-requests` after signing in to enable `request_game` and `vote_game` locally. For remote MCP, request `catalog:read games:write` and approve the optional game permission during connection. Existing read or publish grants cannot change votes.
+
 ## Agents and publishing
 
 Run `rw --skills` for the [agent guide](crates/reworld-cli/src/agent-guide.md) or `rw mcp` to use the stdio server. Connect a remote MCP client at [reworld.dev/connect](https://reworld.dev/connect).

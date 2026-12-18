@@ -1,3 +1,4 @@
+use catalog::requests::GameAction;
 mod catalog;
 mod games;
 mod mcp;
@@ -35,7 +36,13 @@ enum Command {
     /// Check the layout of a player-supplied game directory offline.
     Detect(games::Detect),
     /// Find a game ID by name, alias or Steam ID. Lists catalog entries, not installed games.
+    #[command(
+        subcommand_precedence_over_arg = true,
+        args_conflicts_with_subcommands = true
+    )]
     Games {
+        #[command(subcommand)]
+        action: Option<GameAction>,
         query: Option<String>,
         #[arg(long, default_value_t = 0)]
         offset: u32,
@@ -91,6 +98,9 @@ enum Command {
     },
     /// Run MCP over stdio. Each local inspection requires a directory at startup.
     Mcp {
+        /// Allow request_game and vote_game to use your signed-in account.
+        #[arg(long)]
+        allow_game_requests: bool,
         /// Launcher directory for scan and verify_stage.
         #[arg(long)]
         root: Option<PathBuf>,
@@ -171,7 +181,7 @@ fn execute(cli: Cli) -> Result<Output> {
             data: json!({"name":"Reworld","binary":"rw","version":env!("CARGO_PKG_VERSION"),
                          "os":std::env::consts::OS,"arch":std::env::consts::ARCH,
                          "commands":["capabilities","detect","inspect","assets","plan","demo","scan","games","search","read","download","pull","library","stage","play","upload","wiki","mechanics","auth","mcp"],
-                         "base_game":{"source":"user_directory","acquisition":false,"detection":["gta6"]},
+                         "games_actions":["requests","request","vote"],"base_game":{"source":"user_directory","acquisition":false,"detection":["gta6"]},
                          "adapters":["demo","gta6"],"kinds":catalog::KINDS,"categories":reworld_core::CATEGORIES,
                          "play":{"available":reworld_gta6::play::SUPPORTED,"platform":"linux-x86_64",
                                  "setups":[play::HOMESTEAD],"runtime":"vodka@0.7.7","native_consent":true},
@@ -184,7 +194,21 @@ fn execute(cli: Cli) -> Result<Output> {
             ),
         },
         Command::Detect(args) => games::execute(args)?,
-        Command::Games { query, offset } => Client::new()?.games(query.as_deref(), offset)?,
+        Command::Games {
+            query,
+            offset,
+            action,
+        } => {
+            let client = Client::new()?;
+            match action {
+                None => client.games(query.as_deref(), offset)?,
+                Some(GameAction::Requests { query, offset }) => {
+                    client.game_requests(query.as_deref(), offset)?
+                }
+                Some(GameAction::Request { steam }) => client.request_game(&steam)?,
+                Some(GameAction::Vote { steam, remove }) => client.vote_game(&steam, !remove)?,
+            }
+        }
         Command::Search(q) => Client::new()?.search(q)?,
         Command::Wiki(q) => Client::new()?.search(Query {
             kind: Some("wiki".into()),
@@ -442,11 +466,15 @@ fn run(machine: bool) -> Result<()> {
         Cli::command().print_help()?;
         return Ok(());
     }
-    if let Some(Command::Mcp { root, game_dir }) = &args.command
+    if let Some(Command::Mcp {
+        root,
+        game_dir,
+        allow_game_requests,
+    }) = &args.command
         && !args.skills
         && !args.json
     {
-        return mcp::serve(root.as_deref(), game_dir.as_deref());
+        return mcp::serve(root.as_deref(), game_dir.as_deref(), *allow_game_requests);
     }
     let result = execute(args)?;
     if machine {

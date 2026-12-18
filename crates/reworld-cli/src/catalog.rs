@@ -1,4 +1,5 @@
 mod providers;
+pub mod requests;
 use providers::{Archive, GITHUB, provider};
 pub mod setup;
 use super::{Output, escape};
