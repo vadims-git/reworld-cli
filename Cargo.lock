@@ -690,6 +690,65 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
+name = "renamore"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0f5bced8a18df26d088a61a8f314d853ad18705b0aee59b43ccc088ca4bc3670"
+dependencies = [
+ "cc",
+ "tempfile",
+]
+
+[[package]]
+name = "reworld-cli"
+version = "0.1.0-dev"
+dependencies = [
+ "base64 0.22.1",
+ "clap",
+ "reworld-core",
+ "reworld-demo",
+ "reworld-gta6",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "ureq",
+ "url",
+]
+
+[[package]]
+name = "reworld-core"
+version = "0.1.0-dev"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror",
+ "toml",
+]
+
+[[package]]
+name = "reworld-demo"
+version = "0.1.0-dev"
+dependencies = [
+ "reworld-core",
+ "serde",
+ "tempfile",
+]
+
+[[package]]
+name = "reworld-gta6"
+version = "0.1.0-dev"
+dependencies = [
+ "renamore",
+ "reworld-core",
+ "rustix",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "zip",
+]
+
+[[package]]
 name = "ring"
 version = "0.17.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1276,54 +1335,6 @@ name = "winnow"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
-
-[[package]]
-name = "reworld-cli"
-version = "0.1.0-dev"
-dependencies = [
- "base64 0.22.1",
- "clap",
- "serde",
- "serde_json",
- "tempfile",
- "ureq",
- "url",
- "reworld-core",
- "reworld-demo",
- "reworld-gta6",
-]
-
-[[package]]
-name = "reworld-core"
-version = "0.1.0-dev"
-dependencies = [
- "serde",
- "serde_json",
- "sha2",
- "thiserror",
- "toml",
-]
-
-[[package]]
-name = "reworld-demo"
-version = "0.1.0-dev"
-dependencies = [
- "serde",
- "tempfile",
- "reworld-core",
-]
-
-[[package]]
-name = "reworld-gta6"
-version = "0.1.0-dev"
-dependencies = [
- "rustix",
- "serde",
- "serde_json",
- "tempfile",
- "reworld-core",
- "zip",
-]
 
 [[package]]
 name = "writeable"

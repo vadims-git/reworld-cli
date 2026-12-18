@@ -13,3 +13,5 @@ zip = { version = "9.10", default-features = false }
 tempfile.workspace = true
 [target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
 rustix = { version = "1", features = ["fs"] }
+[target.'cfg(windows)'.dependencies]
+renamore = "0.3.2"

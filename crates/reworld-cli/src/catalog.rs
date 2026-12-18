@@ -356,7 +356,17 @@ impl Client {
                 6,
             )
         };
-        let mut reply = self.agent.get(p.archive).call().map_err(|_| failed())?;
+        // Large creator archives can take longer than a metadata request.
+        let fetch = |url: &str| {
+            self.agent
+                .get(url)
+                .config()
+                .timeout_global(Some(Duration::from_secs(600)))
+                .build()
+                .call()
+                .map_err(|_| failed())
+        };
+        let mut reply = fetch(p.archive)?;
         if reply.status().is_redirection() {
             let location = reply
                 .headers()
@@ -364,7 +374,7 @@ impl Client {
                 .and_then(|v| v.to_str().ok())
                 .filter(|url| p.allows_redirect(url))
                 .ok_or_else(failed)?;
-            reply = self.agent.get(location).call().map_err(|_| failed())?;
+            reply = fetch(location)?;
         }
         if reply.status() != 200 {
             return Err(failed());

@@ -161,7 +161,8 @@ fn publish(from: &Path, to: &Path) -> Result<()> {
         renameat_with(CWD, from, CWD, to, RenameFlags::NOREPLACE).map_err(std::io::Error::from)?;
     }
     #[cfg(windows)]
-    fs::rename(from, to)?; // Windows cannot replace a directory with a directory.
+    // MoveFileExW without REPLACE_EXISTING also rejects an empty directory.
+    renamore::rename_exclusive(from, to)?;
     #[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
     return Err(Error::new(
         "UNSUPPORTED_OS",

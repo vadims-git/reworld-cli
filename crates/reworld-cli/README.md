@@ -34,6 +34,21 @@ Run `rw --skills` for the [agent guide](crates/reworld-cli/src/agent-guide.md) o
 
 To publish your own release, use `rw auth login`, approve the device in your browser and run `rw auth finish`. See `rw upload --help` for the required metadata and distribution settings. Include a Markdown card with `--card README.md` and attach screenshots with repeated `--image FILE`. Only upload files you have permission to share.
 
+### Link related mods
+
+Optional YAML lists in the Markdown card describe a release’s lineage and requirements. Use exact versions to preserve how a combination was built. All links must refer to existing releases for the same game.
+
+```yaml
+---
+parents:
+  - reworld/homestead@0.2.0-rc.18
+dependencies: []
+includes: []
+---
+```
+
+List each mod you built on under `parents`, required releases under `dependencies`, and bundled components under `includes`. Children and siblings appear automatically. These declarations describe relationships. They do not download or run dependencies.
+
 ## Development
 
 ```sh
