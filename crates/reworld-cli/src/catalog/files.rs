@@ -1,5 +1,5 @@
-//! List the shared registry index. Only read an archive after checking the
-//! original download pin. No archive entry can choose a local destination.
+//! Verify individual transfers against member pins. Local archives are checked in full.
+mod transfer;
 use super::{
     Client, Output, display_ref, escape, field, home, invalid, io_error, parse, persist_bytes,
     providers,
@@ -64,20 +64,28 @@ struct Artifact {
     size: u64,
     sha256: String,
     format: String,
+    storage: Option<String>,
     entries: Vec<Member>,
 }
 #[derive(Deserialize)]
 struct Member {
+    span: Option<[u64; 3]>,
     path: String,
     size: u64,
     sha256: String,
 }
 struct Contents {
+    transfer: Value,
     reference: String,
     artifact: Artifact,
     data: BTreeMap<String, Vec<u8>>,
 }
 
+struct Transfer {
+    data: BTreeMap<String, Vec<u8>>,
+    source: &'static str,
+    bytes: u64,
+}
 fn bad_archive() -> Error {
     Error::invalid("Unsafe, corrupt or unsupported package, or archive limit exceeded.")
 }
@@ -117,10 +125,7 @@ fn bounded(mut input: impl Read, size: u64) -> Result<Vec<u8>> {
 }
 
 impl Artifact {
-    fn select(&self, bytes: &[u8], path: &str, text: bool) -> Result<BTreeMap<String, Vec<u8>>> {
-        if bytes.len() as u64 != self.size || sha256(bytes) != self.sha256 {
-            return Err(Error::mismatch("Original package"));
-        }
+    fn wanted(&self, path: &str, text: bool) -> Result<BTreeMap<String, &Member>> {
         let prefix = format!("{}/", path.trim_end_matches('/'));
         let mut wanted = BTreeMap::new();
         let mut seen = HashSet::new();
@@ -146,6 +151,13 @@ impl Artifact {
         if wanted.is_empty() {
             return Err(Error::invalid("No matching indexed path."));
         }
+        Ok(wanted)
+    }
+    fn select(&self, bytes: &[u8], path: &str, text: bool) -> Result<BTreeMap<String, Vec<u8>>> {
+        if bytes.len() as u64 != self.size || sha256(bytes) != self.sha256 {
+            return Err(Error::mismatch("Original package"));
+        }
+        let wanted = self.wanted(path, text)?;
         let mut out = BTreeMap::new();
         let mut names = HashSet::new();
         let mut visit =
@@ -385,21 +397,23 @@ impl Client {
         }
         let cached = home()?.join("library").join(&artifact.sha256);
         let source = src.archive.as_ref().unwrap_or(&cached);
-        let bytes = if src.archive.is_some() || source.try_exists()? {
+        let result = if src.archive.is_some() || cached.try_exists()? {
             let meta = source.symlink_metadata()?;
             if !meta.is_file() || meta.len() != artifact.size {
                 return Err(Error::mismatch("Local package"));
             }
-            bounded(fs::File::open(source)?, artifact.size)?
+            let bytes = bounded(fs::File::open(source)?, artifact.size)?;
+            Transfer {
+                data: artifact.select(&bytes, path, text)?,
+                source: "local-archive",
+                bytes: 0,
+            }
         } else {
-            self.bytes(&item)?
+            artifact.transfer(self, &item, path, text)?
         };
-        let data = artifact.select(&bytes, path, text)?;
-        if !text && src.archive.is_none() && !cached.try_exists()? {
-            fs::create_dir_all(cached.parent().ok_or_else(invalid)?)?;
-            persist_bytes(&cached, &bytes)?;
-        }
+        let data = result.data;
         Ok(Contents {
+            transfer: json!({"source":result.source,"bytes":result.bytes,"archiveVerified":result.source=="local-archive"}),
             reference: index.reference,
             artifact,
             data,
@@ -415,7 +429,7 @@ impl Client {
         }
         Ok(Output {
             human: text.lines().map(escape).collect::<Vec<_>>().join("\n"),
-            data: json!({"ref":c.reference,"file":c.artifact.name,"path":path,"sha256":sha256(bytes),"text":text,"verified":true}),
+            data: json!({"transfer":c.transfer,"ref":c.reference,"file":c.artifact.name,"path":path,"sha256":sha256(bytes),"text":text,"verified":true}),
         })
     }
     pub fn download_members(
@@ -462,7 +476,7 @@ impl Client {
             escape(&out.as_ref().unwrap_or(&library).display().to_string())
         );
         Ok(Output {
-            data: json!({"ref":c.reference,"file":c.artifact.name,"archiveSha256":c.artifact.sha256,"verified":true,"files":saved}),
+            data: json!({"transfer":c.transfer,"ref":c.reference,"file":c.artifact.name,"archiveSha256":c.artifact.sha256,"verified":true,"files":saved}),
             human,
         })
     }
@@ -485,6 +499,7 @@ mod tests {
             .unwrap();
             zip.write_all(b).unwrap();
             entries.push(Member {
+                span: None,
                 path: name.replace('\\', "/"),
                 size: b.len() as u64,
                 sha256: sha256(b),
@@ -494,6 +509,7 @@ mod tests {
         (
             Artifact {
                 name: "test.zip".into(),
+                storage: None,
                 size: bytes.len() as u64,
                 sha256: sha256(&bytes),
                 format: "zip".into(),

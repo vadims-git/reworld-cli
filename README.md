@@ -114,6 +114,12 @@ rw download seven/homestead --path Homestead/pictures/ --output ./pictures
 rw diff ACDevkit/kerosene letilav0/vise --json
 ```
 
-Select an original package with `--file NAME` when more than one exists. Member reads accept UTF-8 text up to 256 KiB. Reads and selections check the original digest and each selected file. They may fetch a complete archive. Use `--archive FILE` for an existing copy. Selective downloads cache by digest under the Reworld library. An explicit output writes a single file or creates a new directory for the selected folder. Existing files are preserved. ZIP, RAR, tar.gz and loose files are supported for indexed packages. Nested archives remain files.
+Select an original package with `--file NAME` when more than one exists. Member reads accept UTF-8 text up to 256 KiB. For a hosted package RW requests the selected files from the registry. For a reviewed external ZIP, RW verifies the member map against the digest bundled in the client and requests the corresponding compressed ranges directly from the provider. Nearby ranges may be combined. RW checks each selected file's size and SHA-256 before returning it.
+
+The `--sha256` option pins the original release identity. A partial transfer checks that identity against the catalog and verifies the member bytes. Only a full original can be hashed as a whole. JSON `transfer` reports the source, downloaded payload bytes excluding metadata, and whether the full local archive was verified.
+
+RW never silently downloads an entire ZIP for a selected path. For a provider without range support, a manual release, RAR or tar.gz, pass `--archive FILE` with an existing original or explicitly download the complete pinned package into the library first.
+
+Selective downloads cache by digest under the Reworld library. An explicit output writes a single file or creates a new directory for the selected folder. Existing files are preserved. ZIP, RAR, tar.gz and loose files are supported for indexed packages. Nested archives remain files.
 
 Local MCP exposes `files`, `diff`, and the optional `file` and `path` arguments on `read` and `download`. Only the CLI accepts local input and output paths. The hosted MCP provides a pinned local request for content that must be fetched from the original provider.
