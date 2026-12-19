@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Request a game or vote
+    url: https://reworld.dev/games?tab=requests
+    about: Browse pending game requests and vote for catalog additions.
+  - name: Report a vulnerability privately
+    url: https://github.com/vadims-git/reworld-cli/security/advisories/new
+    about: Share security concerns with maintainers through GitHub’s private form.
+  - name: Read the command guide
+    url: https://reworld.dev/docs
+    about: Find examples for the CLI and MCP tools.

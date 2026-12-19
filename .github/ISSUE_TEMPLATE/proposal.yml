@@ -1,0 +1,30 @@
+name: Propose a CLI change
+description: Discuss a new command, game adapter, provider or MCP behavior.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        To add a game to the catalog, [request it or vote](https://reworld.dev/games?tab=requests).
+        Use this form for changes to how the client works. Wait for maintainer agreement before starting a large change.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard to do today?
+      description: Describe a real player or agent workflow. Explain any current workaround.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What should rw do?
+      description: Show an example command or tool call and its expected result. Mention any new permissions or changes to existing behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How could we verify it?
+      description: Give one observable success condition. For adapters, include the game, OS, runtime and what should happen with an unsupported version.
+    validations:
+      required: true

@@ -1,0 +1,32 @@
+name: Report a CLI bug
+description: Help us reproduce a problem with rw, its installer or local MCP tools.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a possible vulnerability, [report privately](https://github.com/vadims-git/reworld-cli/security/advisories/new).
+        Remove tokens, device codes, private paths and account details. Use synthetic examples and keep game files and saves private.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and platform
+      description: Include rw --version, OS and CPU. For installer failures, give the installation method instead of a version.
+      placeholder: Linux x86_64, installed with install.sh
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Give the shortest command or tool call you can. Include the game and runtime versions if relevant.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the error code and any relevant sanitized output. Tell us if the problem is intermittent.
+    validations:
+      required: true

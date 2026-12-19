@@ -64,7 +64,13 @@ includes: []
 
 List each mod you built on under `parents`, required releases under `dependencies`, and bundled components under `includes`. Children and siblings appear automatically. These declarations describe relationships. They do not download or run dependencies.
 
-## Development
+## Contributing
+
+Start with the [contributor guide](https://github.com/vadims-git/reworld-cli/blob/main/CONTRIBUTING.md) to report a bug, propose an adapter or send a fix. For a new catalog listing, [request a game or vote](https://reworld.dev/games?tab=requests). [Report security issues privately](https://github.com/vadims-git/reworld-cli/security/advisories/new).
+
+The source is public. A project license is still pending.
+
+### Development checks
 
 ```sh
 cargo fmt --all -- --check
