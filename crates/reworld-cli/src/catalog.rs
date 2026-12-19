@@ -327,7 +327,9 @@ impl Client {
     }
     pub fn bytes(&self, item: &Value) -> Result<Vec<u8>> {
         let r = field(item, "ref")?;
-        if let Some(p) = provider(item)? {
+        if let Some(p) = provider(item)?
+            && !providers::mirrored(item)?
+        {
             return self.provider_bytes(p);
         }
         let size = item["size"].as_u64().ok_or_else(invalid)?;

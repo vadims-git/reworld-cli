@@ -37,7 +37,7 @@ Setup previews with `rw plan REF --json` include each component’s relationship
 
 Use `author/mod` for the latest catalog version or `author/mod@version` for a specific one. Use the exact `ref` returned by inspection for setup manifests. `rw download` writes to the local library by default. Pass `-o FILE` for a new file, or `--sha256 HASH` to require a specific checksum.
 
-The initial catalog includes GTA VI, Cyberpunk 2077, Valheim and Red Dead Redemption 2. Pinned external releases come directly from their creators. The client checks size and SHA-256 before saving. A matching checksum does not establish safety or game compatibility. Review each creator’s requirements before using a mod. Game detection and staging are separate capabilities. Check `rw capabilities --json` for availability.
+The initial catalog includes GTA VI, Cyberpunk 2077, Valheim and Red Dead Redemption 2. RW downloads reviewed mirrors from the registry and other pinned releases from their creators. Each mirror retains the exact original digest. The client checks size and SHA-256 before saving. A matching checksum does not establish safety or game compatibility. Review each creator’s requirements before using a mod. Game detection and staging are separate capabilities. Check `rw capabilities --json` for availability.
 
 ## Fetch game and mod documentation
 
@@ -114,7 +114,7 @@ rw download seven/homestead --path Homestead/pictures/ --output ./pictures
 rw diff ACDevkit/kerosene letilav0/vise --json
 ```
 
-Select an original package with `--file NAME` when more than one exists. Member reads accept UTF-8 text up to 256 KiB. For a hosted package RW requests the selected files from the registry. For a reviewed external ZIP, RW verifies the member map against the digest bundled in the client and requests the corresponding compressed ranges directly from the provider. Nearby ranges may be combined. RW checks each selected file's size and SHA-256 before returning it.
+Select an original package with `--file NAME` when more than one exists. Member reads accept UTF-8 text up to 256 KiB. For a hosted package RW requests the selected files from the registry. For mirrored ZIPs the CLI verifies the member map and fetches selected files from the same registry. Partial downloads save license notices under `$RW_HOME/licenses` and return their path in `data.notices`. For a reviewed external ZIP, RW verifies the member map against the digest bundled in the client and requests the corresponding compressed ranges directly from the provider. Nearby ranges may be combined. RW checks each selected file's size and SHA-256 before returning it.
 
 The `--sha256` option pins the original release identity. A partial transfer checks that identity against the catalog and verifies the member bytes. Only a full original can be hashed as a whole. JSON `transfer` reports the source, downloaded payload bytes excluding metadata, and whether the full local archive was verified.
 

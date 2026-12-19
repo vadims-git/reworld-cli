@@ -139,6 +139,15 @@ impl Artifact {
         } else if self.storage.as_deref() != Some("individual") {
             return Err(unavailable());
         }
+        // Authenticate the member map even when transferring hosted bytes.
+        let provider = if providers::mirrored(item)? {
+            if self.storage.as_deref() != Some("individual") {
+                return Err(invalid());
+            }
+            None
+        } else {
+            provider
+        };
         let mut data = BTreeMap::new();
         let mut transferred = 0;
         let mut ranges = vec![];

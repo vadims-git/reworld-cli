@@ -147,7 +147,7 @@ impl Client {
                 "  {} · {}{}",
                 escape(name),
                 escape(field(child, "kind")?),
-                if child["rights"] == "reference-only" {
+                if child["rights"] == "reference-only" && child["mirror"].is_null() {
                     " · creator download"
                 } else {
                     ""

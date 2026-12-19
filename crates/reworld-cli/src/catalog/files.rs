@@ -54,6 +54,7 @@ pub struct Source {
 
 #[derive(Deserialize)]
 struct Index {
+    notices: Option<String>,
     #[serde(rename = "ref")]
     reference: String,
     artifacts: Vec<Artifact>,
@@ -75,6 +76,7 @@ struct Member {
     sha256: String,
 }
 struct Contents {
+    notices: Option<String>,
     transfer: Value,
     reference: String,
     artifact: Artifact,
@@ -395,6 +397,18 @@ impl Client {
         } else if src.archive.is_none() || item["rights"] != "reference-only" {
             return Err(invalid());
         }
+        let notices = if providers::mirrored(&item)? {
+            let value = index
+                .notices
+                .filter(|s| !s.trim().is_empty() && s.len() <= 256 * 1024)
+                .ok_or_else(invalid)?;
+            if item["mirror"]["noticesSha256"] != sha256(value.as_bytes()) {
+                return Err(Error::mismatch("Release notices"));
+            }
+            Some(value)
+        } else {
+            None
+        };
         let cached = home()?.join("library").join(&artifact.sha256);
         let source = src.archive.as_ref().unwrap_or(&cached);
         let result = if src.archive.is_some() || cached.try_exists()? {
@@ -413,6 +427,7 @@ impl Client {
         };
         let data = result.data;
         Ok(Contents {
+            notices,
             transfer: json!({"source":result.source,"bytes":result.bytes,"archiveVerified":result.source=="local-archive"}),
             reference: index.reference,
             artifact,
@@ -429,7 +444,7 @@ impl Client {
         }
         Ok(Output {
             human: text.lines().map(escape).collect::<Vec<_>>().join("\n"),
-            data: json!({"transfer":c.transfer,"ref":c.reference,"file":c.artifact.name,"path":path,"sha256":sha256(bytes),"text":text,"verified":true}),
+            data: json!({"notices":c.notices,"transfer":c.transfer,"ref":c.reference,"file":c.artifact.name,"path":path,"sha256":sha256(bytes),"text":text,"verified":true}),
         })
     }
     pub fn download_members(
@@ -441,6 +456,15 @@ impl Client {
         pin: Option<&str>,
     ) -> Result<Output> {
         let c = self.selected(r, src, path, pin, false)?;
+        let notices = if let Some(text) = &c.notices {
+            let dir = home()?.join("licenses");
+            fs::create_dir_all(&dir)?;
+            let dest = dir.join(format!("{}.txt", sha256(text.as_bytes())));
+            persist_bytes(&dest, text.as_bytes())?;
+            Some(dest)
+        } else {
+            None
+        };
         let library = home()?.join("library");
         let is_dir = !c.data.contains_key(path);
         if out.is_none() {
@@ -469,14 +493,20 @@ impl Client {
             persist_bytes(&dest, bytes)?;
             saved.push(json!({"path":name,"size":bytes.len(),"sha256":hash,"output":dest}));
         }
-        let human = format!(
+        let mut human = format!(
             "Verified {} files from {} → {}",
             saved.len(),
             escape(&c.reference),
             escape(&out.as_ref().unwrap_or(&library).display().to_string())
         );
+        if let Some(dest) = &notices {
+            human.push_str(&format!(
+                "\nLicense notices → {}",
+                escape(&dest.display().to_string())
+            ));
+        }
         Ok(Output {
-            data: json!({"transfer":c.transfer,"ref":c.reference,"file":c.artifact.name,"archiveSha256":c.artifact.sha256,"verified":true,"files":saved}),
+            data: json!({"notices":notices,"transfer":c.transfer,"ref":c.reference,"file":c.artifact.name,"archiveSha256":c.artifact.sha256,"verified":true,"files":saved}),
             human,
         })
     }

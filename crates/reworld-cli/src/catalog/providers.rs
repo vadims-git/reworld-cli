@@ -157,9 +157,37 @@ pub(super) fn provider(item: &Value) -> Result<Option<Archive<'static>>> {
     Ok(Some(p))
 }
 
+// A mirror may only change transport. The immutable provider digest and
+// source must still match, and bytes always come from the configured origin.
+pub(super) fn mirrored(item: &Value) -> Result<bool> {
+    let mirror = &item["mirror"];
+    if mirror.is_null() {
+        return Ok(false);
+    }
+    let Some(p) = provider(item)? else {
+        return Err(Error::mismatch("Mirror provider"));
+    };
+    if mirror["sha256"] != p.sha256 {
+        return Err(Error::mismatch("Mirror pin"));
+    }
+    Ok(true)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn mirrors_keep_the_creator_pin() {
+        let p = GITHUB[0];
+        let mut item = json!({"ref":p.reference,"kind":"mod","game":p.game,"source":p.source,"size":p.size,"sha256":p.sha256,"rights":"reference-only"});
+        assert!(!mirrored(&item).unwrap());
+        item["mirror"] = json!({"sha256":p.sha256});
+        assert!(mirrored(&item).unwrap());
+        item["mirror"]["sha256"] = json!("changed");
+        assert!(mirrored(&item).is_err());
+        item["sha256"] = json!("changed");
+        assert!(mirrored(&item).is_err());
+    }
     #[test]
     fn catalog_pins_are_unique_and_restricted() {
         let mut files = std::collections::BTreeSet::new();
