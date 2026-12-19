@@ -41,7 +41,7 @@ pub fn reference_only(hash: &str) -> bool {
 
 pub fn package(reference: &str) -> Result<&'static Package> {
     match reference {
-        r if r == HOMESTEAD.reference => Ok(&HOMESTEAD),
+        r if r == HOMESTEAD.reference || r == "seven/homestead@0.2.0-rc.18" => Ok(&HOMESTEAD),
         _ => Err(Error::new(
             "UNSUPPORTED_PACKAGE",
             "No reviewed native package for this reference. Check the original provider.",

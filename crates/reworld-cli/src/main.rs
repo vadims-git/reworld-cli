@@ -49,6 +49,14 @@ enum Command {
     },
     /// Search versioned mods, setups, assets, presets, wikis and mechanics.
     Search(Query),
+    /// Fetch game and mod Markdown into a docs tree. No game files are downloaded.
+    Fetch {
+        /// Game ID or author/mod[@version].
+        target: String,
+        /// Parent for the game directory. Defaults to RW_HOME/docs.
+        #[arg(long, short)]
+        output: Option<PathBuf>,
+    },
     /// List public wiki entries.
     #[command(alias = "wikis")]
     Wiki(Query),
@@ -83,6 +91,9 @@ enum Command {
     #[command(alias = "grab")]
     Download {
         reference: String,
+        /// Select an exact filename when a creator offers multiple files.
+        #[arg(long)]
+        file: Option<String>,
         #[arg(long, short)]
         output: Option<PathBuf>,
         #[arg(long)]
@@ -180,7 +191,7 @@ fn execute(cli: Cli) -> Result<Output> {
         Command::Capabilities => Output {
             data: json!({"name":"Reworld","binary":"rw","version":env!("CARGO_PKG_VERSION"),
                          "os":std::env::consts::OS,"arch":std::env::consts::ARCH,
-                         "commands":["capabilities","detect","inspect","assets","plan","demo","scan","games","search","read","download","pull","library","stage","play","upload","wiki","mechanics","auth","mcp"],
+                         "commands":["capabilities","detect","inspect","assets","plan","demo","scan","games","search","read","fetch","download","pull","library","stage","play","upload","wiki","mechanics","auth","mcp"],
                          "games_actions":["requests","request","vote"],"base_game":{"source":"user_directory","acquisition":false,"detection":["gta6"]},
                          "adapters":["demo","gta6"],"kinds":catalog::KINDS,"categories":reworld_core::CATEGORIES,
                          "play":{"available":reworld_gta6::play::SUPPORTED,"platform":"linux-x86_64",
@@ -218,6 +229,7 @@ fn execute(cli: Cli) -> Result<Output> {
             kind: Some("mechanic".into()),
             ..q
         })?,
+        Command::Fetch { target, output } => Client::new()?.fetch_docs(&target, output)?,
         Command::Read { reference } => Client::new()?.read(&reference)?,
         Command::Pull { reference, sha256 } => {
             Client::new()?.setup(&reference, sha256.as_deref(), true)?
@@ -254,9 +266,12 @@ fn execute(cli: Cli) -> Result<Output> {
         }
         Command::Download {
             reference,
+            file,
             output,
             sha256,
-        } => Client::new()?.download(&reference, output, sha256.as_deref())?,
+        } => {
+            Client::new()?.download_file(&reference, output, sha256.as_deref(), file.as_deref())?
+        }
         Command::Upload(p) => Client::new()?.upload(p)?,
         Command::Auth { action } => Client::new()?.auth(action, cli.json)?,
         Command::Mcp { .. } => return Err(Error::invalid("Use rw mcp by itself.")),

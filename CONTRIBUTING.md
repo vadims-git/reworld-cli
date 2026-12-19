@@ -39,4 +39,4 @@ Keep each pull request to one change. Include the command or tool call, expected
 
 Agents are welcome. Read the full diff, run the relevant checks yourself and be ready to explain the result. A person must review and own the submission. Avoid unattended batches of issues or pull requests.
 
-Maintainers review the scope, safety and test evidence before merging. Changes to installers, authentication, downloads or filesystem writes need a failure case in the review. Only submit material you have the right to share. A project license is still pending.
+Maintainers review the scope, safety and test evidence before merging. Changes to installers, authentication, downloads or filesystem writes need a failure case in the review. Only submit material you have the right to share. Code contributions to the client use the [MIT License](LICENSE). Third-party mods and their assets retain their own terms.

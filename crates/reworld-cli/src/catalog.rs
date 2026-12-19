@@ -1,6 +1,7 @@
+mod docs;
 mod providers;
 pub mod requests;
-use providers::{Archive, GITHUB, provider};
+use providers::{Archive, provider};
 pub mod setup;
 use super::{Output, escape};
 use base64::{Engine, engine::general_purpose::STANDARD};
@@ -96,7 +97,7 @@ fn display_ref(v: &Value) -> Result<&str> {
 }
 fn immutable_owner(author: &str) -> bool {
     author.eq_ignore_ascii_case("reworld")
-        || GITHUB.iter().any(|pin| {
+        || providers::pins().any(|pin| {
             pin.reference
                 .split_once('/')
                 .is_some_and(|(owner, _)| author.eq_ignore_ascii_case(owner))
@@ -285,10 +286,16 @@ impl Client {
             // Only allow a username alias for the same project and requested version.
             // Provider references and old immutable owner IDs cannot be remapped.
             if !setup::is_ref(resolved)
-                || owner != field(&v, "owner")?
+                || (owner != field(&v, "owner")?
+                    && !(project == "reworld/homestead"
+                        && v["owner"] == "seven"
+                        && v["author"] == "seven"))
                 || slug != name
                 || pin.is_some_and(|p| p != version)
                 || (author != owner
+                    && !(project == "reworld/homestead"
+                        && author == "seven"
+                        && v["author"] == "seven")
                     && (immutable_owner(author)
                         || !author.eq_ignore_ascii_case(field(&v, "author")?)))
             {
@@ -454,7 +461,17 @@ impl Client {
         })
     }
     pub fn download(&self, r: &str, out: Option<PathBuf>, pin: Option<&str>) -> Result<Output> {
-        let item = self.item(r)?;
+        self.download_file(r, out, pin, None)
+    }
+    pub fn download_file(
+        &self,
+        r: &str,
+        out: Option<PathBuf>,
+        pin: Option<&str>,
+        file: Option<&str>,
+    ) -> Result<Output> {
+        let mut item = self.item(r)?;
+        providers::select(&mut item, file)?;
         if pin.is_some_and(|s| Some(s) != item["sha256"].as_str()) {
             return Err(Error::mismatch("Pinned artifact"));
         }
@@ -493,7 +510,7 @@ impl Client {
         }
         let hash = sha256(&b);
         if reworld_gta6::native::reference_only(&hash)
-            || GITHUB.iter().any(|pin| pin.sha256 == hash)
+            || providers::pins().any(|pin| pin.sha256 == hash)
         {
             return Err(Error::new(
                 "REFERENCE_ONLY",

@@ -1,0 +1,857 @@
+[
+  {
+    "reference": "noburuboer/no-honor@1.1.0",
+    "game": "gta6",
+    "source": "https://github.com/noburuboer/gta6-no-honor/releases/tag/v1.1.0",
+    "name": "NoHonor-1.1.0.zip",
+    "archive": "https://github.com/noburuboer/gta6-no-honor/releases/download/v1.1.0/NoHonor-1.1.0.zip",
+    "size": 10050,
+    "sha256": "1acc221315b96fed3eee5e830a97912642e180faa8767e16477f96500d09d170"
+  },
+  {
+    "reference": "Piixell/palmshift@0.1.1",
+    "game": "gta6",
+    "source": "https://github.com/Piixell/Palmshift/releases/tag/v0.1.1",
+    "name": "Palmshift-0.1.1-win64.zip",
+    "archive": "https://github.com/Piixell/Palmshift/releases/download/v0.1.1/Palmshift-0.1.1-win64.zip",
+    "size": 17391587,
+    "sha256": "3780579751a9ff8dbc9d83dbaf6788484c653dac95839a9d0aaa34117e699239"
+  },
+  {
+    "reference": "Exanety/vice-menu@1.1.0",
+    "game": "gta6",
+    "source": "https://github.com/Exanety/vice-menu/releases/tag/v1.1.0",
+    "name": "VICE-Menu-v1.1.0.zip",
+    "archive": "https://github.com/Exanety/vice-menu/releases/download/v1.1.0/VICE-Menu-v1.1.0.zip",
+    "size": 6532076,
+    "sha256": "fa98753ede993085e4b977d27abe24127126594d10eeacf2d3655f50d0a051a8"
+  },
+  {
+    "reference": "xdyujx/vise-skate@0.14.0",
+    "game": "gta6",
+    "source": "https://github.com/xdyujx/vise-skate/releases/tag/v0.14.0",
+    "name": "vise-skate-0.14.0.zip",
+    "archive": "https://github.com/xdyujx/vise-skate/releases/download/v0.14.0/vise-skate-0.14.0.zip",
+    "size": 10981260,
+    "sha256": "8c0806ccda3198482587dcd5af5e00b7a97105056d6a5d745870bbe4d8eb6616"
+  },
+  {
+    "reference": "Alexr03/x3gps@0.2.0",
+    "game": "gta6",
+    "source": "https://github.com/Alexr03/x3GPS/releases/tag/v0.2.0",
+    "name": "x3GPS-v0.2.0.zip",
+    "archive": "https://github.com/Alexr03/x3GPS/releases/download/v0.2.0/x3GPS-v0.2.0.zip",
+    "size": 127452,
+    "sha256": "1834e9fb1d71f5a5bc9c174db24402a30cc508ad559cd2c42bfe00b556cc756a"
+  },
+  {
+    "reference": "evaildev/evails-drivehud@1.3.0",
+    "game": "gta6",
+    "source": "https://github.com/evaildev/vodka-evail/releases/tag/v1.3.0",
+    "name": "evail-drivehud-v1.3.0-vodka-v0.7.7.zip",
+    "archive": "https://github.com/evaildev/vodka-evail/releases/download/v1.3.0/evail-drivehud-v1.3.0-vodka-v0.7.7.zip",
+    "size": 12070750,
+    "sha256": "b4de68eeea3861d191a703d2d57e511c2e7500a918518ef500c629a4dc40aaa6"
+  },
+  {
+    "reference": "Raxu14/palmline@0.2.1",
+    "game": "gta6",
+    "source": "https://github.com/Raxu14/palmline/releases/tag/v0.2.1",
+    "name": "palmline-0.2.1-c5cd4f6.zip",
+    "archive": "https://github.com/Raxu14/palmline/releases/download/v0.2.1/palmline-0.2.1-c5cd4f6.zip",
+    "size": 1139904,
+    "sha256": "701d5a9599c62606f0d2aa4eed1fd901e79714ccc8085ce09b1d7232ac16a2aa"
+  },
+  {
+    "reference": "rubidadium/show-me-the-logos@1.0.0",
+    "game": "gta6",
+    "source": "https://github.com/rubidadium/show-me-the-logos/releases/tag/1.0.0",
+    "name": "SMTL-1.0.0-win-64.zip",
+    "archive": "https://github.com/rubidadium/show-me-the-logos/releases/download/1.0.0/SMTL-1.0.0-win-64.zip",
+    "size": 228726,
+    "sha256": "da709609e1b0ec7a0273a16e0c922e1b094e842b0bacad31f2ed8d3da6fe9854"
+  },
+  {
+    "reference": "sweetbellly/heavy-weight@0.27.3",
+    "game": "gta6",
+    "source": "https://github.com/sweetbellly/heavy-weight-kerosene/releases/tag/0.27.3",
+    "name": "HeavyWeight-0.27.3.zip",
+    "archive": "https://github.com/sweetbellly/heavy-weight-kerosene/releases/download/0.27.3/HeavyWeight-0.27.3.zip",
+    "size": 506844,
+    "sha256": "231da373a74097dace19c930431835585f636ae309cc91252d877e19aa168e6b"
+  },
+  {
+    "reference": "properrrr/vibrant@0.15.5",
+    "game": "gta6",
+    "source": "https://github.com/properrrr/VIbrant/releases/tag/0.15.5",
+    "name": "VIbrant-v0.15.5.zip",
+    "archive": "https://github.com/properrrr/VIbrant/releases/download/0.15.5/VIbrant-v0.15.5.zip",
+    "size": 824415,
+    "sha256": "696922bbd0c75f500f6a2cdbcdec3c87f3ac54ee1b6ebd9ab523fd7bd7fbee9c"
+  },
+  {
+    "reference": "SIEMIPIER/bank-heist-mod@1.0.0",
+    "game": "gta6",
+    "source": "https://github.com/SIEMIPIER/Bank-Heist-Mod/releases/tag/v1.0.0",
+    "name": "BankHeistMod-1.0.0.zip",
+    "archive": "https://github.com/SIEMIPIER/Bank-Heist-Mod/releases/download/v1.0.0/BankHeistMod-1.0.0.zip",
+    "size": 801465,
+    "sha256": "f87b3c8c9b06ef10d29ff3d27b6932a7cd81959180801947a01d1ac7c8eab717"
+  },
+  {
+    "reference": "dkznnsx/yt-playlist-radio@1.1.0",
+    "game": "gta6",
+    "source": "https://github.com/dkznnsx/yt-playlist-radio/releases/tag/v1.1.0",
+    "name": "YT-Playlist-Radio-v1.1.0.zip",
+    "archive": "https://github.com/dkznnsx/yt-playlist-radio/releases/download/v1.1.0/YT-Playlist-Radio-v1.1.0.zip",
+    "size": 2012676,
+    "sha256": "3ed5ecf595bc9a98400a73bec8e25c200791faf3717f945183cea74bfa497436"
+  },
+  {
+    "reference": "ssyst3mfr/leonida-voices@1.3.1",
+    "game": "gta6",
+    "source": "https://github.com/ssyst3mfr/leonida-voices/releases/tag/v1.3.1",
+    "name": "LeonidaVoices-v1.3.1.zip",
+    "archive": "https://github.com/ssyst3mfr/leonida-voices/releases/download/v1.3.1/LeonidaVoices-v1.3.1.zip",
+    "size": 1333811,
+    "sha256": "3c887db0226b67e9a48f93d8cb4688fda4d04168e0b668402996a91141008eb2"
+  },
+  {
+    "reference": "0xAuro/native-first-person@0.2.2",
+    "game": "gta6",
+    "source": "https://github.com/0xAuro/NativeFirstPerson/releases/tag/v0.2.2",
+    "name": "NativeFirstPerson-v0.2.2.zip",
+    "archive": "https://github.com/0xAuro/NativeFirstPerson/releases/download/v0.2.2/NativeFirstPerson-v0.2.2.zip",
+    "size": 174867,
+    "sha256": "0728e37baf81302f2da120449eb57f67e3ee5f18a71826e15ca9f1696d1d36c2"
+  },
+  {
+    "reference": "ssyst3mfr/leonida-undead@1.4.0",
+    "game": "gta6",
+    "source": "https://github.com/ssyst3mfr/leonida-undead/releases/tag/v1.4.0",
+    "name": "LeonidaUndead-v1.4.0.zip",
+    "archive": "https://github.com/ssyst3mfr/leonida-undead/releases/download/v1.4.0/LeonidaUndead-v1.4.0.zip",
+    "size": 46128900,
+    "sha256": "9baca1861ef6515c57c32847cca1df6231110777efaa35053d5886b28d1c40b0"
+  },
+  {
+    "reference": "iamdopamine/meritline@1.7.0",
+    "game": "gta6",
+    "source": "https://github.com/iamdopamine/Meritline/releases/tag/v1.7.0",
+    "name": "Achievements.dll",
+    "archive": "https://github.com/iamdopamine/Meritline/releases/download/v1.7.0/Achievements.dll",
+    "size": 22119424,
+    "sha256": "c427442ee025c72097449f17ba18a1e033beaed2bb46117d1950f33fcb03933d"
+  },
+  {
+    "reference": "paulohenriquekavasouza/vice-unbound@1.0.0",
+    "game": "gta6",
+    "source": "https://github.com/paulohenriquekavasouza/viceunbound/releases/tag/v1.0.0",
+    "name": "ViceUnbound.asi",
+    "archive": "https://github.com/paulohenriquekavasouza/viceunbound/releases/download/v1.0.0/ViceUnbound.asi",
+    "size": 138240,
+    "sha256": "6dc493cf7f81673ba57d808b482b7b21e84e5d62df01b54059636d10561c1e18"
+  },
+  {
+    "reference": "keiranross/sorry-officer@1.2.0",
+    "game": "gta6",
+    "source": "https://github.com/keiranross/SorryOfficer/releases/tag/v1.2.0",
+    "name": "sorryofficer.luau",
+    "archive": "https://github.com/keiranross/SorryOfficer/releases/download/v1.2.0/sorryofficer.luau",
+    "size": 118608,
+    "sha256": "e5c29057dede02a3539c888ac81ae2ccc09d56b1eb5fc253480abb3eab2dec61"
+  },
+  {
+    "reference": "fartcannon420/karma-control@1.1.1",
+    "game": "gta6",
+    "source": "https://github.com/fartcannon420/karma-control/releases/tag/v1.1.1",
+    "name": "KarmaControl-1.1.1.zip",
+    "archive": "https://github.com/fartcannon420/karma-control/releases/download/v1.1.1/KarmaControl-1.1.1.zip",
+    "size": 115994,
+    "sha256": "b3fdcbec9191726bdc274277b543cb093a57419c2dea47c2b5f1d86b411bc443"
+  },
+  {
+    "reference": "qub3d2/radio-wheel@0.11.1",
+    "game": "gta6",
+    "source": "https://github.com/qub3d2/gta6-radio-wheel/releases/tag/v0.11.1",
+    "name": "RadioWheel-v0.11.1.zip",
+    "archive": "https://github.com/qub3d2/gta6-radio-wheel/releases/download/v0.11.1/RadioWheel-v0.11.1.zip",
+    "size": 258451,
+    "sha256": "74c5846ec6f991de73cd97f2f6193bd45568bbb76ba62cf1b25a1f7ccd9792c3"
+  },
+  {
+    "reference": "sov87/hdr-larp@1.4.0",
+    "game": "gta6",
+    "source": "https://github.com/sov87/hdr-larp/releases/tag/v1.4.0",
+    "name": "hdr-larp-v1.4.0.zip",
+    "archive": "https://github.com/sov87/hdr-larp/releases/download/v1.4.0/hdr-larp-v1.4.0.zip",
+    "size": 2278209,
+    "sha256": "281b0f3a168fcaace3ca2c4eec92dfeade0f870bd02bc2c9a0fae01de795b45d"
+  },
+  {
+    "reference": "thyaguster/controller-icons@0.8.11",
+    "game": "gta6",
+    "source": "https://github.com/thyaguster/gta-vi-controller-icons-mod/releases/tag/v0.8.11",
+    "name": "GTA-VI-Controller-Icons-v0.8.11-Windows-x64.zip",
+    "archive": "https://github.com/thyaguster/gta-vi-controller-icons-mod/releases/download/v0.8.11/GTA-VI-Controller-Icons-v0.8.11-Windows-x64.zip",
+    "size": 4398405,
+    "sha256": "1940c962394049ecb85ee4cd7a93441e8bb074bd4a9d94f40cf64127f6fd2598"
+  },
+  {
+    "reference": "ApolloVulpez/quicksilvervi@0.2.0",
+    "game": "gta6",
+    "source": "https://github.com/ApolloVulpez/QuicksilverVI/releases/tag/v0.2.0",
+    "name": "QuicksilverVI-0.2.0.zip",
+    "archive": "https://github.com/ApolloVulpez/QuicksilverVI/releases/download/v0.2.0/QuicksilverVI-0.2.0.zip",
+    "size": 224116,
+    "sha256": "f9fe0da4c17f065648dd1ba1567060a0621fdc77b4091148830bceeb39e32c76"
+  },
+  {
+    "reference": "korpsicle/real-garages-vi@0.7.0",
+    "game": "gta6",
+    "source": "https://github.com/korpsicle/real-garages-vi/releases/tag/v0.7.0",
+    "name": "real-garages-vi-0.7.0.zip",
+    "archive": "https://github.com/korpsicle/real-garages-vi/releases/download/v0.7.0/real-garages-vi-0.7.0.zip",
+    "size": 100564,
+    "sha256": "6a10c0cc6f207d204459e8b68a4bb12b49d9d75846a0cb95a6a6d121dddbfb47"
+  },
+  {
+    "reference": "FabulousHotdog/rising-ocean-tsunami-flood-mod@mod",
+    "game": "gta6",
+    "source": "https://github.com/FabulousHotdog/GTA6FLOODMOD/releases/tag/Mod",
+    "name": "GTA6FLOODMODMP-Mod.zip",
+    "archive": "https://github.com/FabulousHotdog/GTA6FLOODMOD/releases/download/Mod/GTA6FLOODMODMP-Mod.zip",
+    "size": 198178,
+    "sha256": "983cfe58f53da6bbeed9ed17ecf47b0a9ddf5a45dbb16b19cd0662f208480886"
+  },
+  {
+    "reference": "null-pointer-it/vise-street-scene@1.3.0",
+    "game": "gta6",
+    "source": "https://github.com/null-pointer-it/vise-street-scene/releases/tag/v1.3.0",
+    "name": "VISE-Street-Scene-v1.3.0.zip",
+    "archive": "https://github.com/null-pointer-it/vise-street-scene/releases/download/v1.3.0/VISE-Street-Scene-v1.3.0.zip",
+    "size": 166117,
+    "sha256": "54c96cdb66d0c69f1193e44fd3656ace1d084f00f39f2503e13e5d653f13aa24"
+  },
+  {
+    "reference": "donsmods-gta6/pet-menu@3.1",
+    "game": "gta6",
+    "source": "https://github.com/donsmods-gta6/petmenu/releases/tag/v3.1",
+    "name": "PetMenu.asi",
+    "archive": "https://github.com/donsmods-gta6/petmenu/releases/download/v3.1/PetMenu.asi",
+    "size": 286720,
+    "sha256": "6f1a678e4ceff21fad0c3a757375cac08c27f4c8aa19783cc2dd9dfd68383ba2"
+  },
+  {
+    "reference": "donsmods-gta6/pet-menu@3.1",
+    "game": "gta6",
+    "source": "https://github.com/donsmods-gta6/petmenu/releases/tag/v3.1",
+    "name": "PetMenu.ini",
+    "archive": "https://github.com/donsmods-gta6/petmenu/releases/download/v3.1/PetMenu.ini",
+    "size": 2268,
+    "sha256": "65fdab19504ca758645d3f0be1778aa908bd6b704d58ce6efaaa85e514a89995"
+  },
+  {
+    "reference": "v3ry/taxi-leonida@1.7.2",
+    "game": "gta6",
+    "source": "https://github.com/v3ry/taxi-leonida/releases/tag/v1.7.2",
+    "name": "Taxi-Leonida-v1.7.2.zip",
+    "archive": "https://github.com/v3ry/taxi-leonida/releases/download/v1.7.2/Taxi-Leonida-v1.7.2.zip",
+    "size": 1884317,
+    "sha256": "5031b49548e4aabad1acc18e65c589900521842216fcc968b86bfa99cfe205f0"
+  },
+  {
+    "reference": "SpurgtFuglen/radio-volume-control@1.0.0",
+    "game": "gta6",
+    "source": "https://github.com/SpurgtFuglen/Radio-Volume-Control/releases/tag/v1.0.0",
+    "name": "RadioVolumeControl-v1.0.0.zip",
+    "archive": "https://github.com/SpurgtFuglen/Radio-Volume-Control/releases/download/v1.0.0/RadioVolumeControl-v1.0.0.zip",
+    "size": 645242,
+    "sha256": "983a47319a786b5c82cc5cb62aa8b9212ffcb6f82edff5a4dc00f447ab5c30c5"
+  },
+  {
+    "reference": "0xAuro/nativequit@0.1.2",
+    "game": "gta6",
+    "source": "https://github.com/0xAuro/NativeQuit/releases/tag/v0.1.2",
+    "name": "NativeQuit-v0.1.2.zip",
+    "archive": "https://github.com/0xAuro/NativeQuit/releases/download/v0.1.2/NativeQuit-v0.1.2.zip",
+    "size": 115005,
+    "sha256": "79da74fc00ed4890eb3c08386595c1c9c61534d223c577ecee19728f055d3a3d"
+  },
+  {
+    "reference": "ACDevkit/kerosene@0.13.5-alpha",
+    "game": "gta6",
+    "source": "https://github.com/ACDevkit/Kerosene/releases/tag/v0.13.5-alpha",
+    "name": "Kerosene-0.13.5-alpha-larp.zip",
+    "archive": "https://github.com/ACDevkit/Kerosene/releases/download/v0.13.5-alpha/Kerosene-0.13.5-alpha-larp.zip",
+    "size": 9632150,
+    "sha256": "4b45ec4afcd5e666e7fafe6f1897ec344801c5c8ebd1540f3af5f7274aa3d30e"
+  },
+  {
+    "reference": "c4k3ss/gta-vi-spotify-radio@0.3.3-rc.3",
+    "game": "gta6",
+    "source": "https://github.com/c4k3ss/GTA-VI-Spotify-Radio/releases/tag/v0.3.3-rc.3",
+    "name": "vi_radio.zip",
+    "archive": "https://github.com/c4k3ss/GTA-VI-Spotify-Radio/releases/download/v0.3.3-rc.3/vi_radio.zip",
+    "size": 513149,
+    "sha256": "7fa84577610fd35bb32e1872e91e783172d80896c573b1f3f097afcc931eb68f"
+  },
+  {
+    "reference": "letilav0/vise@0.8.0",
+    "game": "gta6",
+    "source": "https://github.com/letilav0/VISE/releases/tag/v0.8.0",
+    "name": "VISE-Linux-Runner-Bundle-0.8.0-linux-x64.tar.gz",
+    "archive": "https://github.com/letilav0/VISE/releases/download/v0.8.0/VISE-Linux-Runner-Bundle-0.8.0-linux-x64.tar.gz",
+    "size": 2743488,
+    "sha256": "69f79975114bc6a437b4d0cab20c4b045e460da9fe75eea26c3ca28b2ec6b242"
+  },
+  {
+    "reference": "letilav0/vise@0.8.0",
+    "game": "gta6",
+    "source": "https://github.com/letilav0/VISE/releases/tag/v0.8.0",
+    "name": "VISE-Runner-Bundle-0.8.0-windows-x64.zip",
+    "archive": "https://github.com/letilav0/VISE/releases/download/v0.8.0/VISE-Runner-Bundle-0.8.0-windows-x64.zip",
+    "size": 12714018,
+    "sha256": "307b6ffc63b6cdb5e80cef568051075104ba65164b2d52c5b6fd64345b084982"
+  },
+  {
+    "reference": "Modmee/modmee-character-editor@0.40.0",
+    "game": "gta6",
+    "source": "https://github.com/Modmee/modmee-character-editor/releases/tag/v0.40.0",
+    "name": "ModmeeCharacterEditor-0.40.0-Universal.zip",
+    "archive": "https://github.com/Modmee/modmee-character-editor/releases/download/v0.40.0/ModmeeCharacterEditor-0.40.0-Universal.zip",
+    "size": 14632838,
+    "sha256": "bd4dd90be042ca182f4152325c7c67514b6627b9cb4aaba56f36d680d882b35f"
+  },
+  {
+    "reference": "Cosatal/mandy-love@commit-323a83d0262c",
+    "game": "gta6",
+    "source": "https://github.com/Cosatal/Mandy-love/tree/323a83d0262cc0ab19e86b30103f1e7405a3ce05",
+    "name": "mandy-love.asi",
+    "archive": "https://raw.githubusercontent.com/Cosatal/Mandy-love/323a83d0262cc0ab19e86b30103f1e7405a3ce05/mod/mandy-love.asi",
+    "size": 418304,
+    "sha256": "ed0164c52fc10518962826d80373efece5bb34ef9209c1fbce1aa1353aae3d1b"
+  },
+  {
+    "reference": "0x000NULL/vicehook@0.17.0",
+    "game": "gta6",
+    "source": "https://github.com/0x000NULL/vicehook/releases/tag/v0.17.0",
+    "name": "ViceHook-0.17.0-windows-x64.zip",
+    "archive": "https://github.com/0x000NULL/vicehook/releases/download/v0.17.0/ViceHook-0.17.0-windows-x64.zip",
+    "size": 11204706,
+    "sha256": "a8b412d630ae227b20fa67519c8aa5416a8bbc1b15a0f3e7bb9c2d67bf2bdd98"
+  },
+  {
+    "reference": "0x000NULL/vicehook@0.17.0",
+    "game": "gta6",
+    "source": "https://github.com/0x000NULL/vicehook/releases/tag/v0.17.0",
+    "name": "ViceHook-loader-0.17.0-x64.zip",
+    "archive": "https://github.com/0x000NULL/vicehook/releases/download/v0.17.0/ViceHook-loader-0.17.0-x64.zip",
+    "size": 588946,
+    "sha256": "901f2e50500fcaf71d562a8849640142aec71056fb9f763f63b2039fa5e24b7b"
+  },
+  {
+    "reference": "iMex6K/extended-shops@1.2.1",
+    "game": "gta6",
+    "source": "https://github.com/iMex6K/ExtendedShops/releases/tag/v1.2.1",
+    "name": "ExtendedShops-1.2.1.zip",
+    "archive": "https://github.com/iMex6K/ExtendedShops/releases/download/v1.2.1/ExtendedShops-1.2.1.zip",
+    "size": 14135494,
+    "sha256": "571da6c28f4f1e2d698103ffe37d6a003101527f6cec844c2b6cabad99b6cdc9"
+  },
+  {
+    "reference": "joeplenty/menyoo-dx12@4.3.1",
+    "game": "gta6",
+    "source": "https://github.com/joeplenty/menyoo-dx12/releases/tag/v4.3.1",
+    "name": "Menyoo-DX12-v4.3.1-Windows-x64.zip",
+    "archive": "https://github.com/joeplenty/menyoo-dx12/releases/download/v4.3.1/Menyoo-DX12-v4.3.1-Windows-x64.zip",
+    "size": 92133489,
+    "sha256": "b10c54a61245d25622aab6ddca90e62f3e88004e08f414527b92a77dfb0a797e"
+  },
+  {
+    "reference": "AvixWinner/open-all-interiors@1",
+    "game": "gta6",
+    "source": "https://github.com/AvixWinner/open-all-interiors/releases/tag/v1",
+    "name": "open-all-interiors-v1.zip",
+    "archive": "https://github.com/AvixWinner/open-all-interiors/releases/download/v1/open-all-interiors-v1.zip",
+    "size": 68887,
+    "sha256": "bf6f4ebe4f73bd7a102a0ad9119f931e6eea29174aee8e2a65a65690a1293f0e"
+  },
+  {
+    "reference": "FiveNine/truekeys@0.6.2",
+    "game": "gta6",
+    "source": "https://github.com/FiveNine/truekeys/releases/tag/v0.6.2",
+    "name": "truekeys-0.6.2-windows.zip",
+    "archive": "https://github.com/FiveNine/truekeys/releases/download/v0.6.2/truekeys-0.6.2-windows.zip",
+    "size": 3623933,
+    "sha256": "825a7727980aaee9faeb8f1825960881a99916bbbba2d527d284ff4f1134c4fc"
+  },
+  {
+    "reference": "FiveNine/truekeys@0.6.2",
+    "game": "gta6",
+    "source": "https://github.com/FiveNine/truekeys/releases/tag/v0.6.2",
+    "name": "truekeys",
+    "archive": "https://github.com/FiveNine/truekeys/releases/download/v0.6.2/truekeys",
+    "size": 12416016,
+    "sha256": "109fa68e63cb698219c9d02b3805bdb9618a8616065ecd6578b839e24a119893"
+  },
+  {
+    "reference": "trevaun23/vicenet@2.1.47",
+    "game": "gta6",
+    "source": "https://github.com/trevaun23/ViceNET/releases/tag/2.1.47",
+    "name": "ViceNet-2.1.47-vise.zip",
+    "archive": "https://github.com/trevaun23/ViceNET/releases/download/2.1.47/ViceNet-2.1.47-vise.zip",
+    "size": 13276817,
+    "sha256": "7f0340df985a082cc9df7d999180ef23eb1dbc9a39c0ed345e8387fc9da75640"
+  },
+  {
+    "reference": "ZazaTsar/the-contractor@2.0-beta.8",
+    "game": "gta6",
+    "source": "https://github.com/ZazaTsar/the-contractor/releases/tag/v2.0-beta.8",
+    "name": "The-Contractor-by-ZazaTsar-v2.0-beta.8.zip",
+    "archive": "https://github.com/ZazaTsar/the-contractor/releases/download/v2.0-beta.8/The-Contractor-by-ZazaTsar-v2.0-beta.8.zip",
+    "size": 2811702,
+    "sha256": "67846f35886a30d50b02044dadc664936d4f272d6fa1bcde30619ef5f8962997"
+  },
+  {
+    "reference": "Chaneklaus/mandys-relove@1.3.0",
+    "game": "gta6",
+    "source": "https://github.com/Chaneklaus/Mandys-ReLove/releases/tag/v1.3.0",
+    "name": "mandy-love.asi",
+    "archive": "https://github.com/Chaneklaus/Mandys-ReLove/releases/download/v1.3.0/mandy-love.asi",
+    "size": 1349632,
+    "sha256": "5d10516c0108c1535452dac65f0d0c4429528dea5a7256fda3306d43fdb68c7b"
+  },
+  {
+    "reference": "tpheremk/frame-generation-but-better@1.2.1",
+    "game": "gta6",
+    "source": "https://github.com/tpheremk/frame-generation-but-better/releases/tag/v1.2.1",
+    "name": "frame-generation-but-better-1.2.1-windows-x64.exe",
+    "archive": "https://github.com/tpheremk/frame-generation-but-better/releases/download/v1.2.1/frame-generation-but-better-1.2.1-windows-x64.exe",
+    "size": 2861568,
+    "sha256": "39e40aee886ac5cd16631efd87d73c713ecb0b6293f916db7a9977ee28d270ad"
+  },
+  {
+    "reference": "denikson/bepinexpack-valheim@5.4.2360",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/",
+    "name": "denikson-BepInExPack_Valheim-5.4.2360.zip",
+    "archive": "https://thunderstore.io/package/download/denikson/BepInExPack_Valheim/5.4.2360/",
+    "size": 726409,
+    "sha256": "6bca77b1016acfe0ffaebb6534c84b12ae8d12e5a96abbf59ec6e4526204fc6f"
+  },
+  {
+    "reference": "ValheimModding/jotunn@2.30.3",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/",
+    "name": "ValheimModding-Jotunn-2.30.3.zip",
+    "archive": "https://thunderstore.io/package/download/ValheimModding/Jotunn/2.30.3/",
+    "size": 835744,
+    "sha256": "4df17317385ac0908057fa1e3ab4465eb45b858e90f43f8edc399bcfa979922c"
+  },
+  {
+    "reference": "Advize/planteverything@1.21.4",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/Advize/PlantEverything/",
+    "name": "Advize-PlantEverything-1.21.4.zip",
+    "archive": "https://thunderstore.io/package/download/Advize/PlantEverything/1.21.4/",
+    "size": 292608,
+    "sha256": "4fc80476bcaf124fd80a82996a8a97f70c1395517f49923d9f5a693f9c2b89ed"
+  },
+  {
+    "reference": "RandyKnapp/epic-loot@0.16.3",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/RandyKnapp/EpicLoot/",
+    "name": "RandyKnapp-EpicLoot-0.16.3.zip",
+    "archive": "https://thunderstore.io/package/download/RandyKnapp/EpicLoot/0.16.3/",
+    "size": 42351549,
+    "sha256": "d2d41c349452f32fcb2e79389de07544b468120d4d020b078d9a04133e32fda7"
+  },
+  {
+    "reference": "RandyKnapp/equipment-and-quick-slots@3.2.3",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/RandyKnapp/EquipmentAndQuickSlots/",
+    "name": "RandyKnapp-EquipmentAndQuickSlots-3.2.3.zip",
+    "archive": "https://thunderstore.io/package/download/RandyKnapp/EquipmentAndQuickSlots/3.2.3/",
+    "size": 495496,
+    "sha256": "62022198cfe7a711cd938301ec9fa1b9537ed20c4bc4868533952c64b11f869e"
+  },
+  {
+    "reference": "Advize/plant-easily@2.3.1",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/Advize/PlantEasily/",
+    "name": "Advize-PlantEasily-2.3.1.zip",
+    "archive": "https://thunderstore.io/package/download/Advize/PlantEasily/2.3.1/",
+    "size": 194035,
+    "sha256": "33642b3ff193e220fbe9301ecd0a2a150bf60c551f0fa06cfc03d96bcdc6ffe0"
+  },
+  {
+    "reference": "Vapok/adventure-backpacks@2.4.12",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/Vapok/AdventureBackpacks/",
+    "name": "Vapok-AdventureBackpacks-2.4.12.zip",
+    "archive": "https://thunderstore.io/package/download/Vapok/AdventureBackpacks/2.4.12/",
+    "size": 11854863,
+    "sha256": "db1ba7c0607b64174c84bbf2ba7de59cba4f5460c53fe95dea353d92e4832a66"
+  },
+  {
+    "reference": "OdinPlus/odinarchitect@1.9.6",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/OdinPlus/OdinArchitect/",
+    "name": "OdinPlus-OdinArchitect-1.9.6.zip",
+    "archive": "https://thunderstore.io/package/download/OdinPlus/OdinArchitect/1.9.6/",
+    "size": 21496382,
+    "sha256": "a96ff41c4a5987c2edaad0e50fd361468039d37c98482d3d71e9da72079f8604"
+  },
+  {
+    "reference": "Goldenrevolver/quick-stack-store-sort-trash-restock@1.4.16",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/Goldenrevolver/Quick_Stack_Store_Sort_Trash_Restock/",
+    "name": "Goldenrevolver-Quick_Stack_Store_Sort_Trash_Restock-1.4.16.zip",
+    "archive": "https://thunderstore.io/package/download/Goldenrevolver/Quick_Stack_Store_Sort_Trash_Restock/1.4.16/",
+    "size": 291397,
+    "sha256": "4c1dfd872972783f3eb63384ca889b51fdd75836e679a4fac1de80e097f86538"
+  },
+  {
+    "reference": "ishid4/better-archery@2.0.5",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/ishid4/BetterArchery/",
+    "name": "ishid4-BetterArchery-2.0.5.zip",
+    "archive": "https://thunderstore.io/package/download/ishid4/BetterArchery/2.0.5/",
+    "size": 1502586,
+    "sha256": "509f3959d40beb8b39e74c901cde4442593af2ae6ac74ae1656e5111435bccaa"
+  },
+  {
+    "reference": "ValheimModding/yamldotnet@16.3.1",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/",
+    "name": "ValheimModding-YamlDotNet-16.3.1.zip",
+    "archive": "https://thunderstore.io/package/download/ValheimModding/YamlDotNet/16.3.1/",
+    "size": 130222,
+    "sha256": "2280480d2add7d6a7a17b882f9b755145160c852e89a14794d1493d08495d2ac"
+  },
+  {
+    "reference": "ValheimModding/jsondotnet@13.0.4",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/ValheimModding/JsonDotNET/",
+    "name": "ValheimModding-JsonDotNET-13.0.4.zip",
+    "archive": "https://thunderstore.io/package/download/ValheimModding/JsonDotNET/13.0.4/",
+    "size": 308392,
+    "sha256": "a221c7be7163ab9739274b962fbd1f63abde65b1418839a62f02aca210868147"
+  },
+  {
+    "reference": "OdinPlus/odinhorse@1.9.5",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/OdinPlus/OdinHorse/",
+    "name": "OdinPlus-OdinHorse-1.9.5.zip",
+    "archive": "https://thunderstore.io/package/download/OdinPlus/OdinHorse/1.9.5/",
+    "size": 15374385,
+    "sha256": "c4de5bb74692c5bd5cadd9ec7100e5f17072ee7d02829b328f333bad2996f46f"
+  },
+  {
+    "reference": "MSchmoecker/multiuserchest@0.6.2",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/MSchmoecker/MultiUserChest/",
+    "name": "MSchmoecker-MultiUserChest-0.6.2.zip",
+    "archive": "https://thunderstore.io/package/download/MSchmoecker/MultiUserChest/0.6.2/",
+    "size": 83062,
+    "sha256": "822233992ec47d43b134265e57b42b89682482fb884005c3b23aba98c0352949"
+  },
+  {
+    "reference": "ASharpPen/spawn-that@1.2.20",
+    "game": "valheim",
+    "source": "https://thunderstore.io/c/valheim/p/ASharpPen/Spawn_That/",
+    "name": "ASharpPen-Spawn_That-1.2.20.zip",
+    "archive": "https://thunderstore.io/package/download/ASharpPen/Spawn_That/1.2.20/",
+    "size": 277539,
+    "sha256": "9fdaad9af91ffc1ef8c3b19e8eeced61da77d8c6b4d9ac3dec839b4832b59ba7"
+  },
+  {
+    "reference": "maximegmd/cyber-engine-tweaks@1.39.2",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/maximegmd/CyberEngineTweaks/releases/tag/v1.39.2",
+    "name": "cet_1_39_2.zip",
+    "archive": "https://github.com/maximegmd/CyberEngineTweaks/releases/download/v1.39.2/cet_1_39_2.zip",
+    "size": 34916825,
+    "sha256": "0c2de43a02221e77c5ba80b07cd016ec42d9c59f5e4fdb21b391b03a777fb471"
+  },
+  {
+    "reference": "psiberx/archivexl@1.29.1",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/psiberx/cp2077-archive-xl/releases/tag/v1.29.1",
+    "name": "ArchiveXL-1.29.1.zip",
+    "archive": "https://github.com/psiberx/cp2077-archive-xl/releases/download/v1.29.1/ArchiveXL-1.29.1.zip",
+    "size": 1075778,
+    "sha256": "3eedef0bf07d25663b354e199520f23c1f0887536ee6df390e7cb111a6460a86"
+  },
+  {
+    "reference": "wopss/red4ext@1.32.1",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/wopss/RED4ext/releases/tag/v1.32.1",
+    "name": "red4ext-1.32.1.zip",
+    "archive": "https://github.com/wopss/RED4ext/releases/download/v1.32.1/red4ext-1.32.1.zip",
+    "size": 567562,
+    "sha256": "899e307ba775cfd4a4b58e60d187159ec3060a7375387b07caca8dede8c622c1"
+  },
+  {
+    "reference": "jac3km4/redscript@1.0.5",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/jac3km4/redscript/releases/tag/v1.0.5",
+    "name": "redscript-v1.0.5-windows.zip",
+    "archive": "https://github.com/jac3km4/redscript/releases/download/v1.0.5/redscript-v1.0.5-windows.zip",
+    "size": 2092115,
+    "sha256": "4392c00032e7ad283d7483e52a71ab3279fcfa3a7c57f455f770616fa83b2967"
+  },
+  {
+    "reference": "psiberx/tweakxl@1.13.1",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/psiberx/cp2077-tweak-xl/releases/tag/v1.13.1",
+    "name": "TweakXL-1.13.1.zip",
+    "archive": "https://github.com/psiberx/cp2077-tweak-xl/releases/download/v1.13.1/TweakXL-1.13.1.zip",
+    "size": 1070688,
+    "sha256": "6cc513896d450f8281a18f20ca12139dc76800808bcd980146d2fac2d432a1cd"
+  },
+  {
+    "reference": "psiberx/codeware@1.22.2",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/psiberx/cp2077-codeware/releases/tag/v1.22.2",
+    "name": "Codeware-1.22.2.zip",
+    "archive": "https://github.com/psiberx/cp2077-codeware/releases/download/v1.22.2/Codeware-1.22.2.zip",
+    "size": 2890487,
+    "sha256": "c89da57e11b436efae5843e0f51034d6838e4c395f0dbaea2c5951929311344a"
+  },
+  {
+    "reference": "jackhumbert/mod-settings@0.2.39",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/jackhumbert/mod_settings/releases/tag/v0.2.39",
+    "name": "mod_settings_v0.2.39.zip",
+    "archive": "https://github.com/jackhumbert/mod_settings/releases/download/v0.2.39/mod_settings_v0.2.39.zip",
+    "size": 485749,
+    "sha256": "8fe87b525a0997622d6168b837031e7b48e181d27ea7f96c98b830754c4167cd"
+  },
+  {
+    "reference": "justarandomguyintheinternet/native-settings-ui@4065b51456f5",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/justarandomguyintheinternet/CP77_nativeSettings/tree/4065b51456f5e3df8f29e1dc3c07edcc294e68e9",
+    "name": "Cron.lua",
+    "archive": "https://raw.githubusercontent.com/justarandomguyintheinternet/CP77_nativeSettings/4065b51456f5e3df8f29e1dc3c07edcc294e68e9/nativeSettings/Cron.lua",
+    "size": 2851,
+    "sha256": "26f9685c60a86cc5624eabd0a2aec9796c4bba020156e05fad7e4648bd1938d6"
+  },
+  {
+    "reference": "justarandomguyintheinternet/native-settings-ui@4065b51456f5",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/justarandomguyintheinternet/CP77_nativeSettings/tree/4065b51456f5e3df8f29e1dc3c07edcc294e68e9",
+    "name": "EventProxy.lua",
+    "archive": "https://raw.githubusercontent.com/justarandomguyintheinternet/CP77_nativeSettings/4065b51456f5e3df8f29e1dc3c07edcc294e68e9/nativeSettings/EventProxy.lua",
+    "size": 7025,
+    "sha256": "12eddc9b754ad409e9c10227c2bfb3976e0ecb0ea47035aea0b5c2a32ac141b2"
+  },
+  {
+    "reference": "justarandomguyintheinternet/native-settings-ui@4065b51456f5",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/justarandomguyintheinternet/CP77_nativeSettings/tree/4065b51456f5e3df8f29e1dc3c07edcc294e68e9",
+    "name": "Ref.lua",
+    "archive": "https://raw.githubusercontent.com/justarandomguyintheinternet/CP77_nativeSettings/4065b51456f5e3df8f29e1dc3c07edcc294e68e9/nativeSettings/Ref.lua",
+    "size": 1278,
+    "sha256": "6ae5a3c3e470ad970c0de72d0a82e39a644ce65fc257701a958cc781e2dd9627"
+  },
+  {
+    "reference": "justarandomguyintheinternet/native-settings-ui@4065b51456f5",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/justarandomguyintheinternet/CP77_nativeSettings/tree/4065b51456f5e3df8f29e1dc3c07edcc294e68e9",
+    "name": "UIButton.lua",
+    "archive": "https://raw.githubusercontent.com/justarandomguyintheinternet/CP77_nativeSettings/4065b51456f5e3df8f29e1dc3c07edcc294e68e9/nativeSettings/UIButton.lua",
+    "size": 4552,
+    "sha256": "163a11919b723b06ed35d3b1739081fa7ba2a2268b7fada71c77c71d30d7d487"
+  },
+  {
+    "reference": "justarandomguyintheinternet/native-settings-ui@4065b51456f5",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/justarandomguyintheinternet/CP77_nativeSettings/tree/4065b51456f5e3df8f29e1dc3c07edcc294e68e9",
+    "name": "init.lua",
+    "archive": "https://raw.githubusercontent.com/justarandomguyintheinternet/CP77_nativeSettings/4065b51456f5e3df8f29e1dc3c07edcc294e68e9/nativeSettings/init.lua",
+    "size": 64508,
+    "sha256": "c3db971bf2c3117f81ebe5e6586589e0495bea77632deb2685c55e4011d9d86c"
+  },
+  {
+    "reference": "psiberx/equipment-ex@1.3.0",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/psiberx/cp2077-equipment-ex/releases/tag/v1.3.0",
+    "name": "EquipmentEx-1.3.0.zip",
+    "archive": "https://github.com/psiberx/cp2077-equipment-ex/releases/download/v1.3.0/EquipmentEx-1.3.0.zip",
+    "size": 69791,
+    "sha256": "a16afc0bd893dd95eb546642f71bf5793f23e177fb478fdf9ab174989ff12b5e"
+  },
+  {
+    "reference": "jackhumbert/input-loader@0.2.7",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/jackhumbert/cyberpunk2077-input-loader/releases/tag/v0.2.7",
+    "name": "input_loader_v0.2.7.zip",
+    "archive": "https://github.com/jackhumbert/cyberpunk2077-input-loader/releases/download/v0.2.7/input_loader_v0.2.7.zip",
+    "size": 500167,
+    "sha256": "7a0b1a6288c19ccd01d6bf7cb5c3928964f70e9bc4eae5b978c70011f549ff63"
+  },
+  {
+    "reference": "jackhumbert/in-world-navigation@0.2.6",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/jackhumbert/in_world_navigation/releases/tag/v0.2.6",
+    "name": "in_world_navigation_v0.2.6.zip",
+    "archive": "https://github.com/jackhumbert/in_world_navigation/releases/download/v0.2.6/in_world_navigation_v0.2.6.zip",
+    "size": 765703,
+    "sha256": "12afc633fb7b8fda1792a0baa3c812e9924171851cab325c2c1df132f2dab8ed"
+  },
+  {
+    "reference": "psiberx/photomode-ex@1.5.2",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/psiberx/cp2077-photomode-ex/releases/tag/v1.5.2",
+    "name": "PhotoModeEx-1.5.2.zip",
+    "archive": "https://github.com/psiberx/cp2077-photomode-ex/releases/download/v1.5.2/PhotoModeEx-1.5.2.zip",
+    "size": 345778,
+    "sha256": "adf46f610d288430fc3ee5454964444bde789df1093dea50defb85cfc39dc624"
+  },
+  {
+    "reference": "justarandomguyintheinternet/radioext@2.93",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/justarandomguyintheinternet/CP77_radioExt/releases/tag/v.2.93",
+    "name": "radioExt_2_93.zip",
+    "archive": "https://github.com/justarandomguyintheinternet/CP77_radioExt/releases/download/v.2.93/radioExt_2_93.zip",
+    "size": 986687,
+    "sha256": "6f455de7c41a2f4a016b9a1b2b186c53475493dd584f9fe4c620d693d6a7e33c"
+  },
+  {
+    "reference": "codecrafting-io/advanced-path-tracing@0.8.0",
+    "game": "cyberpunk-2077",
+    "source": "https://github.com/codecrafting-io/AdvancedPathTracingCP2077/releases/tag/v0.8.0",
+    "name": "AdvancedPathTracingCP2077.zip",
+    "archive": "https://github.com/codecrafting-io/AdvancedPathTracingCP2077/releases/download/v0.8.0/AdvancedPathTracingCP2077.zip",
+    "size": 28740,
+    "sha256": "8b4e75c5e3ba400abb45a7e323d2bff46ea76495501c1ce10ca9b12320200f9b"
+  },
+  {
+    "reference": "Shtivi/bounty-hunting-expanded-and-enhanced@1.1.0",
+    "game": "rdr2",
+    "source": "https://github.com/Shtivi/RDR2-Bounties-Expansion/releases/tag/1.1.0",
+    "name": "BountiesExpansion1.1.0.zip",
+    "archive": "https://github.com/Shtivi/RDR2-Bounties-Expansion/releases/download/1.1.0/BountiesExpansion1.1.0.zip",
+    "size": 221117,
+    "sha256": "d915516b09a0671f765f8f6e7038c5c88a9282d2db3fa9192bcd1b4d09747d93"
+  },
+  {
+    "reference": "bolmin70/buyable-properties@1.4",
+    "game": "rdr2",
+    "source": "https://github.com/bolmin70/Buyable-Properties/releases/tag/v1.4",
+    "name": "Houses.rar",
+    "archive": "https://github.com/bolmin70/Buyable-Properties/releases/download/v1.4/Houses.rar",
+    "size": 238840,
+    "sha256": "dd55d6f2ddc724545d8163b225d3b18b78b2d9be043df0ce8d15aa11d1067530"
+  },
+  {
+    "reference": "bolmin70/dynamic-seasons@1.3",
+    "game": "rdr2",
+    "source": "https://github.com/bolmin70/Dynamic-Seasons/releases/tag/1.3",
+    "name": "seasons.rar",
+    "archive": "https://github.com/bolmin70/Dynamic-Seasons/releases/download/1.3/seasons.rar",
+    "size": 364910,
+    "sha256": "fe87d531fe23eaacda91f219ccdbdfb024004fdc7af544cd0a5c123f69347702"
+  },
+  {
+    "reference": "slipzdev/community-scripthookrdr2-net@1.0.5.5",
+    "game": "rdr2",
+    "source": "https://github.com/slipzdev/ScriptHookRDR2DotNet/releases/tag/1.0.5.5",
+    "name": "ScriptHookRDR2DotNet.rar",
+    "archive": "https://github.com/slipzdev/ScriptHookRDR2DotNet/releases/download/1.0.5.5/ScriptHookRDR2DotNet.rar",
+    "size": 42125866,
+    "sha256": "c84d66d8a40e85bd88c6c66ce4457da37d470e662f6aec22e00c98021620b472"
+  },
+  {
+    "reference": "Shtivi/dog-companion@1.0.0",
+    "game": "rdr2",
+    "source": "https://github.com/Shtivi/RDR2-Personal-Dog/releases/tag/1.0.0",
+    "name": "DogCompanion.rar",
+    "archive": "https://github.com/Shtivi/RDR2-Personal-Dog/releases/download/1.0.0/DogCompanion.rar",
+    "size": 193964,
+    "sha256": "ea5e60308a9a9aacc75c6e481cae665c6ec10521080a75a76dc0b6c366372a1e"
+  },
+  {
+    "reference": "bolmin70/basic-needs@2.3",
+    "game": "rdr2",
+    "source": "https://github.com/bolmin70/Basic-Needs/releases/tag/v2.3",
+    "name": "needs.rar",
+    "archive": "https://github.com/bolmin70/Basic-Needs/releases/download/v2.3/needs.rar",
+    "size": 1118225,
+    "sha256": "9f33cd1e9ecc499425f55953156d5acc00d6eb438b5509006b25650ce1158dda"
+  },
+  {
+    "reference": "bolmin70/banking-the-old-american-art@2.5",
+    "game": "rdr2",
+    "source": "https://github.com/bolmin70/Banking-The-Old-American-Art/releases/tag/v2.5",
+    "name": "Banking.rar",
+    "archive": "https://github.com/bolmin70/Banking-The-Old-American-Art/releases/download/v2.5/Banking.rar",
+    "size": 149727,
+    "sha256": "5861ca5e80f9c8ebde1f6c4c53dfa331a8ec4551eb9b7329c5ff47cd7e697f70"
+  },
+  {
+    "reference": "Shtivi/tie-your-lasso@3.2.0",
+    "game": "rdr2",
+    "source": "https://github.com/Shtivi/RDR2-Tie-Your-Lasso/releases/tag/3.2.0",
+    "name": "TieYourLasso.rar",
+    "archive": "https://github.com/Shtivi/RDR2-Tie-Your-Lasso/releases/download/3.2.0/TieYourLasso.rar",
+    "size": 94899,
+    "sha256": "79541251a6f4d9d7b82a62dc1d0ee762d33a36a2e4f649f0f06bffa091151802"
+  },
+  {
+    "reference": "icrescenti/ride-with-gang@2.1",
+    "game": "rdr2",
+    "source": "https://github.com/icrescenti/RideWGang/releases/tag/2.1",
+    "name": "RideWGang.v2.1.zip",
+    "archive": "https://github.com/icrescenti/RideWGang/releases/download/2.1/RideWGang.v2.1.zip",
+    "size": 1049527,
+    "sha256": "d189ec6ab1619506b1ddaed639a9b9b619e6fd0f3be45f0c65cb6b3a4eb39687"
+  },
+  {
+    "reference": "clixff/chaos-mod-rdr@1.2.1",
+    "game": "rdr2",
+    "source": "https://github.com/clixff/ChaosModRDR/releases/tag/v1.2.1",
+    "name": "ChaosModRDR_1.2.1.zip",
+    "archive": "https://github.com/clixff/ChaosModRDR/releases/download/v1.2.1/ChaosModRDR_1.2.1.zip",
+    "size": 22812156,
+    "sha256": "2ffdbe5bb7cdc5ba878d8142d2a2db9dc572782d30a3a931b2770b16f46d050b"
+  },
+  {
+    "reference": "David-Lor/simple-gang-war@0.3.1",
+    "game": "rdr2",
+    "source": "https://github.com/David-Lor/RDR2-SimpleGangWar/releases/tag/0.3.1",
+    "name": "RDR2-SimpleGangWar-0.3.1.zip",
+    "archive": "https://github.com/David-Lor/RDR2-SimpleGangWar/releases/download/0.3.1/RDR2-SimpleGangWar-0.3.1.zip",
+    "size": 10551,
+    "sha256": "44753782017f8ce4cd7b80482823c621f35f537426b002d6201fc60cff815416"
+  },
+  {
+    "reference": "rossignolli/redemption-editor@1.1.0",
+    "game": "rdr2",
+    "source": "https://github.com/rossignolli/redemption-editor/releases/tag/v1.1.0",
+    "name": "RedemptionEditor-1.1.0-NoReShade.zip",
+    "archive": "https://github.com/rossignolli/redemption-editor/releases/download/v1.1.0/RedemptionEditor-1.1.0-NoReShade.zip",
+    "size": 23762965,
+    "sha256": "9e538241a8a9d89bb506045b0884cd61351e53db44f156a3de3b38b229347456"
+  },
+  {
+    "reference": "root-cause/rdr2-discord-rich-presence@1.0.0",
+    "game": "rdr2",
+    "source": "https://github.com/root-cause/rdr2-discord-rpc/releases/tag/v1.0.0",
+    "name": "rdr2_rpc.zip",
+    "archive": "https://github.com/root-cause/rdr2-discord-rpc/releases/download/v1.0.0/rdr2_rpc.zip",
+    "size": 159098,
+    "sha256": "589b72050f5cec8447aee880ce9ee7c8b88ab3e520ee5eb421dea79070118c36"
+  },
+  {
+    "reference": "EricPlayZ/begone-vram-limit@1.0.0",
+    "game": "rdr2",
+    "source": "https://github.com/EricPlayZ/BegoneVRAMLimitRDR2/releases/tag/v1.0.0",
+    "name": "BegoneVRAMLimit.asi",
+    "archive": "https://github.com/EricPlayZ/BegoneVRAMLimitRDR2/releases/download/v1.0.0/BegoneVRAMLimit.asi",
+    "size": 166400,
+    "sha256": "3f3661139d63dded19be1dca2644746773c5c70b812a908d9db4d47e68e4da24"
+  }
+]
