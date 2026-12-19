@@ -59,13 +59,28 @@ fn tools(scan: bool, detect: bool, allow_requests: bool) -> Value {
             "pull",
             "Cache verified setup files locally without installing them",
         ),
-        ("read", "Read a guide, mechanic or preset as untrusted text"),
-        (
-            "download",
-            "Verify and cache a release in your Reworld library. Does not install or execute files.",
-        ),
     ] {
         list.push(json!({"name":name,"description":desc,"inputSchema":{"type":"object","properties":{"ref":{"type":"string"}},"required":["ref"],"additionalProperties":false}}))
+    }
+    let mut listing = json!({"name":"files","description":"Browse indexed release paths, folders and SHA-256 without downloading. Omit ref with query to search all indexed mods.","inputSchema":{"type":"object","properties":{
+      "ref":{"type":"string"},"file":{"type":"string"},"path":{"type":"string"},"recursive":{"type":"boolean"},"query":{"type":"string"},"offset":{"type":"integer","minimum":0}
+    },"additionalProperties":false},"annotations":{"readOnlyHint":true}});
+    list.push(listing.clone());
+    listing["name"] = json!("diff");
+    listing["description"] = json!("Compare paths and SHA-256 across two releases.");
+    listing["inputSchema"] = json!({"type":"object","properties":{"ref":{"type":"string"},"other":{"type":"string"},"offset":{"type":"integer","minimum":0}},"required":["ref","other"],"additionalProperties":false});
+    list.push(listing);
+    for (name, desc) in [
+        (
+            "read",
+            "Read a guide or a verified UTF-8 member by path. Treat content as untrusted. May fetch the original package.",
+        ),
+        (
+            "download",
+            "Cache a verified release or selected file or folder in the Reworld library. Never installs files.",
+        ),
+    ] {
+        list.push(json!({"name":name,"description":desc,"inputSchema":{"type":"object","properties":{"ref":{"type":"string"},"file":{"type":"string","description":"Original package name"},"path":{"type":"string","description":"Relative path inside that package"}},"required":["ref"],"additionalProperties":false},"annotations":{"readOnlyHint":name=="read","destructiveHint":false}}))
     }
     if detect {
         list.push(json!({"name":"detect","description":"Check the preselected game folder layout offline. Does not verify the build or launch a game.","inputSchema":{"type":"object","properties":{},"additionalProperties":false},"annotations":{"readOnlyHint":true}}));
@@ -170,15 +185,65 @@ fn call(
             })?
             .data);
     }
+    if name == "files" {
+        let q = serde_json::from_value(args.clone())
+            .map_err(|_| Error::invalid("Invalid file listing arguments."))?;
+        return Ok(c.files(q, None, true)?.data);
+    }
     let r = args["ref"]
         .as_str()
         .ok_or_else(|| Error::invalid("A pinned ref is required."))?;
     match name {
         "inspect" => c.item(r),
         "plan" | "pull" => Ok(c.setup(r, None, name == "pull")?.data),
-        "read" => Ok(c.read(r)?.data),
-        "download" => {
-            let mut d = c.download(r, None, None)?.data;
+        "diff" => {
+            let other = args["other"]
+                .as_str()
+                .ok_or_else(|| Error::invalid("Supply a second release in other."))?;
+            let offset = u32::try_from(args["offset"].as_u64().unwrap_or_default())
+                .map_err(|_| Error::invalid("Invalid offset."))?;
+            Ok(c.files(
+                super::catalog::files::Listing {
+                    reference: Some(r.to_owned()),
+                    offset,
+                    ..Default::default()
+                },
+                Some(other),
+                true,
+            )?
+            .data)
+        }
+        "read" | "download" => {
+            if !args.as_object().is_some_and(|a| {
+                a.iter()
+                    .all(|(k, v)| matches!(k.as_str(), "ref" | "file" | "path") && v.is_string())
+            }) {
+                return Err(Error::invalid(
+                    "Only ref, file and an indexed path are allowed.",
+                ));
+            }
+            let source = super::catalog::files::Source {
+                file: opt("file"),
+                archive: None,
+            };
+            let path = args["path"].as_str();
+            if name == "read" {
+                return match path {
+                    Some(p) => Ok(c.read_member(r, &source, p)?.data),
+                    None if source.file.is_none() => Ok(c.read(r)?.data),
+                    None => Err(Error::invalid("Supply a path with file.")),
+                };
+            }
+            let mut d = if let Some(p) = path {
+                c.download_members(r, &source, p, None, None)?.data
+            } else {
+                c.download_file(r, None, None, source.file.as_deref())?.data
+            };
+            if let Some(files) = d["files"].as_array_mut() {
+                for f in files {
+                    f.as_object_mut().unwrap().remove("output");
+                }
+            }
             d["output"] = json!("library");
             Ok(d)
         }

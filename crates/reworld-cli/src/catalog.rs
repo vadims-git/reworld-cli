@@ -1,4 +1,5 @@
 mod docs;
+pub mod files;
 mod providers;
 pub mod requests;
 mod requirements;

@@ -62,8 +62,22 @@ enum Command {
     Wiki(Query),
     /// List game mechanics.
     Mechanics(Query),
-    /// Read a pinned guide, mechanic, setup or preset.
-    Read { reference: String },
+    /// Browse package folders or search indexed paths without downloading.
+    Files(catalog::files::Listing),
+    /// Compare the file paths and digests of two releases.
+    Diff {
+        reference: String,
+        other: String,
+        #[arg(long, default_value_t = 0)]
+        offset: u32,
+    },
+    /// Read a document, or a verified UTF-8 file inside a release.
+    Read {
+        reference: String,
+        path: Option<String>,
+        #[command(flatten)]
+        source: catalog::files::Source,
+    },
     /// Verify and cache all files in a pinned setup or a single release.
     Pull {
         reference: String,
@@ -91,9 +105,11 @@ enum Command {
     #[command(alias = "grab")]
     Download {
         reference: String,
-        /// Select an exact filename when a creator offers multiple files.
+        #[command(flatten)]
+        source: catalog::files::Source,
+        /// Select an indexed file or folder. --sha256 pins the original package.
         #[arg(long)]
-        file: Option<String>,
+        path: Option<String>,
         #[arg(long, short)]
         output: Option<PathBuf>,
         #[arg(long)]
@@ -191,7 +207,7 @@ fn execute(cli: Cli) -> Result<Output> {
         Command::Capabilities => Output {
             data: json!({"name":"Reworld","binary":"rw","version":env!("CARGO_PKG_VERSION"),
                          "os":std::env::consts::OS,"arch":std::env::consts::ARCH,
-                         "commands":["capabilities","detect","inspect","assets","plan","demo","scan","games","search","read","fetch","download","pull","library","stage","play","upload","wiki","mechanics","auth","mcp"],
+                         "commands":["capabilities","detect","inspect","assets","plan","demo","scan","games","search","read","files","diff","fetch","download","pull","library","stage","play","upload","wiki","mechanics","auth","mcp"],
                          "games_actions":["requests","request","vote"],"base_game":{"source":"user_directory","acquisition":false,"detection":["gta6"]},
                          "adapters":["demo","gta6"],"kinds":catalog::KINDS,"categories":reworld_core::CATEGORIES,
                          "play":{"available":reworld_gta6::play::SUPPORTED,"platform":"linux-x86_64",
@@ -230,7 +246,29 @@ fn execute(cli: Cli) -> Result<Output> {
             ..q
         })?,
         Command::Fetch { target, output } => Client::new()?.fetch_docs(&target, output)?,
-        Command::Read { reference } => Client::new()?.read(&reference)?,
+        Command::Files(q) => Client::new()?.files(q, None, false)?,
+        Command::Diff {
+            reference,
+            other,
+            offset,
+        } => Client::new()?.files(
+            catalog::files::Listing {
+                reference: Some(reference),
+                offset,
+                ..Default::default()
+            },
+            Some(&other),
+            false,
+        )?,
+        Command::Read {
+            reference,
+            path,
+            source,
+        } => match path {
+            Some(path) => Client::new()?.read_member(&reference, &source, &path)?,
+            None if source.file.is_none() => Client::new()?.read(&reference)?,
+            None => return Err(Error::invalid("Supply a path with --file.")),
+        },
         Command::Pull { reference, sha256 } => {
             Client::new()?.setup(&reference, sha256.as_deref(), true)?
         }
@@ -266,12 +304,25 @@ fn execute(cli: Cli) -> Result<Output> {
         }
         Command::Download {
             reference,
-            file,
+            source,
+            path,
             output,
             sha256,
-        } => {
-            Client::new()?.download_file(&reference, output, sha256.as_deref(), file.as_deref())?
-        }
+        } => match path {
+            Some(path) => Client::new()?.download_members(
+                &reference,
+                &source,
+                &path,
+                output,
+                sha256.as_deref(),
+            )?,
+            None => Client::new()?.download_file(
+                &reference,
+                output,
+                sha256.as_deref(),
+                source.file.as_deref(),
+            )?,
+        },
         Command::Upload(p) => Client::new()?.upload(p)?,
         Command::Auth { action } => Client::new()?.auth(action, cli.json)?,
         Command::Mcp { .. } => return Err(Error::invalid("Use rw mcp by itself.")),

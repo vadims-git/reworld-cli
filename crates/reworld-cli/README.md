@@ -101,3 +101,19 @@ cargo test --workspace --locked
 ```
 
 For a local test registry, set `RW_ORIGIN` to its loopback URL. Use `RW_HOME` to isolate test data. CI tests the installer templates with disposable signing keys. Distribution binaries are signed separately.
+
+## Browse release files
+
+`rw files` and `rw diff` read the index without fetching package bytes. Use an exact version for reproducible results. Follow the returned `next` offset with `--offset`.
+
+```sh
+rw files seven/homestead --recursive --json
+rw files --query ViceHook.dll --json
+rw read seven/homestead Homestead/README.md
+rw download seven/homestead --path Homestead/pictures/ --output ./pictures
+rw diff ACDevkit/kerosene letilav0/vise --json
+```
+
+Select an original package with `--file NAME` when more than one exists. Member reads accept UTF-8 text up to 256 KiB. Reads and selections check the original digest and each selected file. They may fetch a complete archive. Use `--archive FILE` for an existing copy. Selective downloads cache by digest under the Reworld library. An explicit output writes a single file or creates a new directory for the selected folder. Existing files are preserved. ZIP, RAR, tar.gz and loose files are supported for indexed packages. Nested archives remain files.
+
+Local MCP exposes `files`, `diff`, and the optional `file` and `path` arguments on `read` and `download`. Only the CLI accepts local input and output paths. The hosted MCP provides a pinned local request for content that must be fetched from the original provider.

@@ -19,6 +19,10 @@ ureq = { version = "3", features = ["json"] }
 url = "2"
 tempfile.workspace = true
 base64 = "0.22"
+zip = { version = "9.10", default-features = false, features = ["deflate-flate2"] }
+flate2 = "1"
+rar-reader = "0.1.0"
+tar = { version = "0.4", default-features = false }
 
 [dev-dependencies]
 tempfile.workspace = true
