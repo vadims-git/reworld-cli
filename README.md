@@ -123,3 +123,5 @@ RW never silently downloads an entire ZIP for a selected path. For a provider wi
 Selective downloads cache by digest under the Reworld library. An explicit output writes a single file or creates a new directory for the selected folder. Existing files are preserved. ZIP, RAR, tar.gz and loose files are supported for indexed packages. Nested archives remain files.
 
 Local MCP exposes `files`, `diff`, and the optional `file` and `path` arguments on `read` and `download`. Only the CLI accepts local input and output paths. The hosted MCP provides a pinned local request for content that must be fetched from the original provider.
+
+For a reviewed mirror, `rw download REF` and `rw download REF --path PATH` also cache verified notices under `RW_HOME/licenses`. Use `rw download REF --source` to fetch the corresponding source archive when offered. With that option, `--sha256` pins the source archive. Use the MCP download tool with `source: true` for the same operation. For multi-package releases, select the original by name with `--file`.

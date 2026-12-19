@@ -107,6 +107,9 @@ enum Command {
         reference: String,
         #[command(flatten)]
         source: catalog::files::Source,
+        /// Fetch the verified corresponding source archive.
+        #[arg(long = "source", conflicts_with_all = ["path", "file", "archive"])]
+        source_code: bool,
         /// Select an indexed file or folder. --sha256 pins the original package.
         #[arg(long)]
         path: Option<String>,
@@ -305,10 +308,14 @@ fn execute(cli: Cli) -> Result<Output> {
         Command::Download {
             reference,
             source,
+            source_code,
             path,
             output,
             sha256,
         } => match path {
+            None if source_code => {
+                Client::new()?.download_source(&reference, output, sha256.as_deref())?
+            }
             Some(path) => Client::new()?.download_members(
                 &reference,
                 &source,

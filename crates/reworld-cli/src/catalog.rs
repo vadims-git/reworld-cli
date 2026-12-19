@@ -333,12 +333,31 @@ impl Client {
             return self.provider_bytes(p);
         }
         let size = item["size"].as_u64().ok_or_else(invalid)?;
-        if size > MAX {
+        let mut query = vec![("ref", r)];
+        let limit = if providers::mirrored(item)? {
+            if item["mirror"]["packages"].is_array() {
+                query.push(("file", field(item, "filename")?));
+            }
+            128 << 20
+        } else {
+            MAX
+        };
+        if size > limit {
             return Err(Error::invalid("File exceeds download limit."));
         }
+        self.verified_file("/api/file", &query, size, field(item, "sha256")?)
+    }
+    fn verified_file(
+        &self,
+        route: &str,
+        query: &[(&str, &str)],
+        size: u64,
+        digest: &str,
+    ) -> Result<Vec<u8>> {
         let mut reply = self
             .agent
-            .get(self.endpoint("/api/file", &[("ref", r)])?)
+            .get(self.endpoint(route, query)?)
+            .header("Accept-Encoding", "identity")
             .call()
             .map_err(io_error)?;
         if !reply.status().is_success() {
@@ -354,7 +373,7 @@ impl Client {
             .as_reader()
             .take(size + 1)
             .read_to_end(&mut b)?;
-        if b.len() as u64 != size || sha256(&b) != field(item, "sha256")? {
+        if b.len() as u64 != size || sha256(&b) != digest {
             return Err(Error::mismatch("Download"));
         }
         Ok(b)
@@ -481,22 +500,97 @@ impl Client {
             return Err(Error::mismatch("Pinned artifact"));
         }
         let b = self.bytes(&item)?;
+        self.save_download(item, out, &b, false)
+    }
+    pub fn download_source(
+        &self,
+        r: &str,
+        out: Option<PathBuf>,
+        pin: Option<&str>,
+    ) -> Result<Output> {
+        let item = self.item(r)?;
+        let src = &item["mirror"]["source"];
+        let digest = src["sha256"]
+            .as_str()
+            .ok_or_else(|| Error::invalid("No corresponding source archive for this release."))?;
+        let size = src["size"]
+            .as_u64()
+            .filter(|s| *s > 0 && *s <= 128 << 20)
+            .ok_or_else(invalid)?;
+        if pin.is_some_and(|p| p != digest) {
+            return Err(Error::mismatch("Pinned source"));
+        }
+        let b = self.verified_file(
+            "/api/source",
+            &[("ref", field(&item, "ref")?)],
+            size,
+            digest,
+        )?;
+        self.save_download(item, out, &b, true)
+    }
+    fn save_download(
+        &self,
+        item: Value,
+        out: Option<PathBuf>,
+        b: &[u8],
+        source: bool,
+    ) -> Result<Output> {
+        let notices = if item["mirror"].is_null() {
+            None
+        } else {
+            let digest = field(&item["mirror"], "noticesSha256")?;
+            let mut response = self
+                .agent
+                .get(self.endpoint("/api/notices", &[("ref", field(&item, "ref")?)])?)
+                .header("Accept-Encoding", "identity")
+                .call()
+                .map_err(io_error)?;
+            let mut text = Vec::new();
+            response
+                .body_mut()
+                .as_reader()
+                .take(256 * 1024 + 1)
+                .read_to_end(&mut text)?;
+            if text.is_empty() || text.len() > 256 * 1024 || sha256(&text) != digest {
+                return Err(Error::mismatch("Release notices"));
+            }
+            let dir = home()?.join("licenses");
+            fs::create_dir_all(&dir)?;
+            let dest = dir.join(format!("{digest}.txt"));
+            persist_bytes(&dest, &text)?;
+            Some(dest)
+        };
         let dir = home()?.join("library");
         let p = match out {
             Some(p) => p,
             None => {
                 fs::create_dir_all(&dir)?;
-                dir.join(sha256(&b))
+                dir.join(sha256(b))
             }
         };
-        persist_bytes(&p, &b)?;
+        persist_bytes(&p, b)?;
+        let mut human = format!(
+            "Verified {} → {}",
+            escape(display_ref(&item)?),
+            escape(&p.display().to_string())
+        );
+        if let Some(dest) = &notices {
+            human.push_str(&format!(
+                "
+License notices → {}",
+                escape(&dest.display().to_string())
+            ));
+        }
+        if !source && item["mirror"]["source"].is_object() {
+            human.push_str(&format!(
+                "
+Corresponding source → rw download {} --source",
+                escape(display_ref(&item)?)
+            ));
+        }
         Ok(Output {
-            human: format!(
-                "Verified {} → {}",
-                escape(display_ref(&item)?),
-                escape(&p.display().to_string())
-            ),
-            data: json!({"item":item,"output":p,"verified":true}),
+            human,
+            data: json!({"item":item,"output":p,"verified":true,"notices":notices,"source":source,"sha256":sha256(b)}),
         })
     }
     pub fn upload(&self, p: Publish) -> Result<Output> {

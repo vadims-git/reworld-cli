@@ -80,7 +80,10 @@ fn tools(scan: bool, detect: bool, allow_requests: bool) -> Value {
             "Cache a verified release or selected file or folder in the Reworld library. Never installs files.",
         ),
     ] {
-        list.push(json!({"name":name,"description":desc,"inputSchema":{"type":"object","properties":{"ref":{"type":"string"},"file":{"type":"string","description":"Original package name"},"path":{"type":"string","description":"Relative path inside that package"}},"required":["ref"],"additionalProperties":false},"annotations":{"readOnlyHint":name=="read","destructiveHint":false}}))
+        list.push(json!({"name":name,"description":desc,"inputSchema":{"type":"object","properties":{"ref":{"type":"string"},"file":{"type":"string","description":"Original package name"},"path":{"type":"string","description":"Relative path inside that package"}},"required":["ref"],"additionalProperties":false},"annotations":{"readOnlyHint":name=="read","destructiveHint":false}}));
+        if name == "download" {
+            list.last_mut().unwrap()["inputSchema"]["properties"]["source"] = json!({"type":"boolean","description":"Download corresponding source instead of the release."});
+        }
     }
     if detect {
         list.push(json!({"name":"detect","description":"Check the preselected game folder layout offline. Does not verify the build or launch a game.","inputSchema":{"type":"object","properties":{},"additionalProperties":false},"annotations":{"readOnlyHint":true}}));
@@ -215,8 +218,10 @@ fn call(
         }
         "read" | "download" => {
             if !args.as_object().is_some_and(|a| {
-                a.iter()
-                    .all(|(k, v)| matches!(k.as_str(), "ref" | "file" | "path") && v.is_string())
+                a.iter().all(|(k, v)| {
+                    matches!(k.as_str(), "ref" | "file" | "path") && v.is_string()
+                        || name == "download" && k == "source" && v.is_boolean()
+                })
             }) {
                 return Err(Error::invalid(
                     "Only ref, file and an indexed path are allowed.",
@@ -234,7 +239,12 @@ fn call(
                     None => Err(Error::invalid("Supply a path with file.")),
                 };
             }
-            let mut d = if let Some(p) = path {
+            let mut d = if args["source"] == true {
+                if path.is_some() || source.file.is_some() {
+                    return Err(Error::invalid("Use source without file or path."));
+                }
+                c.download_source(r, None, None)?.data
+            } else if let Some(p) = path {
                 c.download_members(r, &source, p, None, None)?.data
             } else {
                 c.download_file(r, None, None, source.file.as_deref())?.data
@@ -243,6 +253,9 @@ fn call(
                 for f in files {
                     f.as_object_mut().unwrap().remove("output");
                 }
+            }
+            if d["notices"].is_string() {
+                d["notices"] = json!("licenses");
             }
             d["output"] = json!("library");
             Ok(d)

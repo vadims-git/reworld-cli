@@ -121,7 +121,20 @@ pub(super) fn select(item: &mut Value, file: Option<&str>) -> Result<()> {
         item["filename"] = json!(p.name);
         item["sha256"] = json!(p.sha256);
         item["size"] = json!(p.size);
-        item["archive"] = json!(p.archive);
+        if item["mirror"].is_null() {
+            item["archive"] = json!(p.archive);
+        } else {
+            let selected = item["mirror"]["packages"]
+                .as_array()
+                .and_then(|list| {
+                    list.iter()
+                        .find(|f| f["name"] == item["filename"] && f["sha256"] == p.sha256)
+                })
+                .ok_or_else(|| Error::mismatch("Mirror package"))?
+                .clone();
+            item["mirror"]["sha256"] = selected["sha256"].clone();
+            item["archive"] = selected["url"].clone();
+        }
     }
     Ok(())
 }
@@ -187,6 +200,19 @@ mod tests {
         assert!(mirrored(&item).is_err());
         item["sha256"] = json!("changed");
         assert!(mirrored(&item).is_err());
+    }
+    #[test]
+    fn multi_package_mirror_must_match_selected_pin() {
+        let p = CATALOG
+            .iter()
+            .find(|p| pins().filter(|q| q.reference == p.reference).count() > 1)
+            .unwrap();
+        let mut item = json!({"ref":p.reference,"game":p.game,"kind":"mod","rights":"reference-only","source":p.source,"mirror":{"packages":[{"name":p.name,"sha256":p.sha256}]}});
+        assert!(select(&mut item, None).is_err());
+        select(&mut item, p.name).unwrap();
+        assert!(mirrored(&item).unwrap());
+        item["mirror"]["packages"][0]["sha256"] = json!("wrong");
+        assert!(select(&mut item, p.name).is_err());
     }
     #[test]
     fn catalog_pins_are_unique_and_restricted() {

@@ -130,6 +130,7 @@ impl Artifact {
         if provider.is_some() {
             match self.format.as_str() {
                 "zip" => self.verify_map()?,
+                "rar" | "tar.gz" if providers::mirrored(item)? => self.verify_map()?,
                 "plain"
                     if self.entries.len() == 1
                         && self.entries[0].sha256 == self.sha256

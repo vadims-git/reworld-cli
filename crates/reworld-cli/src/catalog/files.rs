@@ -76,6 +76,7 @@ struct Member {
     sha256: String,
 }
 struct Contents {
+    source_archive: Value,
     notices: Option<String>,
     transfer: Value,
     reference: String,
@@ -427,6 +428,7 @@ impl Client {
         };
         let data = result.data;
         Ok(Contents {
+            source_archive: item["mirror"]["source"].clone(),
             notices,
             transfer: json!({"source":result.source,"bytes":result.bytes,"archiveVerified":result.source=="local-archive"}),
             reference: index.reference,
@@ -444,7 +446,7 @@ impl Client {
         }
         Ok(Output {
             human: text.lines().map(escape).collect::<Vec<_>>().join("\n"),
-            data: json!({"notices":c.notices,"transfer":c.transfer,"ref":c.reference,"file":c.artifact.name,"path":path,"sha256":sha256(bytes),"text":text,"verified":true}),
+            data: json!({"sourceArchive":c.source_archive,"notices":c.notices,"transfer":c.transfer,"ref":c.reference,"file":c.artifact.name,"path":path,"sha256":sha256(bytes),"text":text,"verified":true}),
         })
     }
     pub fn download_members(
@@ -506,7 +508,7 @@ impl Client {
             ));
         }
         Ok(Output {
-            data: json!({"notices":notices,"transfer":c.transfer,"ref":c.reference,"file":c.artifact.name,"archiveSha256":c.artifact.sha256,"verified":true,"files":saved}),
+            data: json!({"sourceArchive":c.source_archive,"notices":notices,"transfer":c.transfer,"ref":c.reference,"file":c.artifact.name,"archiveSha256":c.artifact.sha256,"verified":true,"files":saved}),
             human,
         })
     }
