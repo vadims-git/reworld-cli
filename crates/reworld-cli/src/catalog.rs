@@ -1,6 +1,7 @@
 mod docs;
 mod providers;
 pub mod requests;
+mod requirements;
 use providers::{Archive, provider};
 pub mod setup;
 use super::{Output, escape};
@@ -308,7 +309,7 @@ impl Client {
         let data = self.item(r)?;
         Ok(Output {
             human: format!(
-                "{}  {}\n{}\nDigest or provider  {}",
+                "{}  {}\n{}\nDigest or provider  {}{}",
                 escape(display_ref(&data)?),
                 escape(field(&data, "title")?),
                 escape(field(&data, "summary")?),
@@ -317,7 +318,8 @@ impl Client {
                         .as_str()
                         .or_else(|| data["source"].as_str())
                         .unwrap_or("reference only")
-                )
+                ),
+                requirements::describe(&data)
             ),
             data,
         })

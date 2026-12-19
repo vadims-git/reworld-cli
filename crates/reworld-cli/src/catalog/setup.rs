@@ -1,4 +1,5 @@
 //! Public flat setups contain only pinned catalog references. No path or command is trusted.
+use super::requirements;
 use super::{Client, Error, Output, Result, Value, escape, field, home, json, sha256, store};
 use serde::Deserialize;
 use std::{collections::BTreeSet, fs, io::Read, path::Path};
@@ -89,9 +90,11 @@ impl Client {
             size += bytes;
             items.push(item)
         }
-        Ok(
-            json!({"game":s.game,"runtime_claim":s.runtime,"creator_play_claim":s.tested,"play_verified":false,"components":items,"total_bytes":size}),
-        )
+        Ok(json!({
+            "game":s.game, "runtime_claim":s.runtime, "creator_play_claim":s.tested,
+            "play_verified":false, "components":items, "total_bytes":size,
+            "conflicts":requirements::conflicts(&items)
+        }))
     }
     pub(super) fn validate_setup(&self, bytes: &[u8], game: &str) -> Result<()> {
         if bytes.len() > 256 * 1024 {
@@ -127,6 +130,14 @@ impl Client {
     }
     fn describe(&self, mut report: Value, r: &str, hash: &str, pull: bool) -> Result<Output> {
         let mut lines = vec![format!("{} · {} bytes", escape(r), report["total_bytes"])];
+        for warning in report["conflicts"].as_array().expect("conflict array") {
+            lines.push(format!(
+                "Conflict between {} and {}. {}",
+                escape(field(warning, "origin")?),
+                escape(field(warning, "target")?),
+                escape(field(warning, "reason")?)
+            ));
+        }
         for child in report["components"].as_array().expect("component array") {
             let name = field(child, "ref")?;
             if pull {
@@ -141,7 +152,14 @@ impl Client {
                 } else {
                     ""
                 }
-            ))
+            ));
+            if !pull {
+                for line in requirements::describe(child).lines() {
+                    if !line.is_empty() {
+                        lines.push(format!("    {line}"));
+                    }
+                }
+            }
         }
         report["reference"] = json!(r);
         report["sha256"] = json!(hash);

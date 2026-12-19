@@ -130,7 +130,7 @@ enum Command {
         #[arg(long)]
         americas: bool,
     },
-    /// Verify a local demo setup and list its components. Defaults to bundled Amber Valley.
+    /// Inspect a catalog release and its requirements, or verify a local demo setup.
     Inspect {
         path: Option<PathBuf>,
         #[arg(long,value_parser=["vodka-profile"])]

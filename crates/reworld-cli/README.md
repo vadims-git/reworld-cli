@@ -24,6 +24,17 @@ rw inspect jackhumbert/let-there-be-flight
 rw download jackhumbert/let-there-be-flight@0.4.19
 ```
 
+Check the requirements for a specific version before installing.
+
+```sh
+rw inspect seven/homestead@0.2.0-rc.18
+rw inspect SIEMIPIER/bank-heist-mod@1.0.0 --json
+```
+
+Look for the runtime, required versions, included files, optional tools, story milestones, backups and conflicts. A linked version is a catalog option for the stated requirement. Inspection leaves files and saves untouched. Use `rw fetch AUTHOR/MOD@VERSION` for the full guide when available. Agents can read `data.relationships` in JSON or `relationships` from local MCP inspection. Missing details mean the requirements are unknown.
+
+Setup previews with `rw plan REF --json` include each component’s relationships. Check `data.conflicts` for known pairs of incompatible releases. Missing warnings do not guarantee compatibility. Resolve conflicts before installing. The preview never adds packages to a setup.
+
 Use `author/mod` for the latest catalog version or `author/mod@version` for a specific one. Use the exact `ref` returned by inspection for setup manifests. `rw download` writes to the local library by default. Pass `-o FILE` for a new file, or `--sha256 HASH` to require a specific checksum.
 
 The initial catalog includes GTA VI, Cyberpunk 2077, Valheim and Red Dead Redemption 2. Pinned external releases come directly from their creators. The client checks size and SHA-256 before saving. A matching checksum does not establish safety or game compatibility. Review each creator’s requirements before using a mod. Game detection and staging are separate capabilities. Check `rw capabilities --json` for availability.

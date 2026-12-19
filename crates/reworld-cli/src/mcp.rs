@@ -47,8 +47,14 @@ fn tools(scan: bool, detect: bool, allow_requests: bool) -> Value {
             "offset":{"type":"integer","minimum":0}},"additionalProperties":false}}))
     }
     for (name, desc) in [
-        ("inspect", "Read metadata and digest"),
-        ("plan", "Preview all files pinned by a setup"),
+        (
+            "inspect",
+            "Read metadata, digest and relationships including runtime, dependencies, bundled files, save progress and conflicts",
+        ),
+        (
+            "plan",
+            "Preview pinned setup files, their requirements and known conflicts",
+        ),
         (
             "pull",
             "Cache verified setup files locally without installing them",
